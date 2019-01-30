@@ -10,3 +10,15 @@ It allows to:
   - HTTP message attributes such as Headers, Body, URL are controlled by the Plugin and there are **no constraints** on the produced output (as long as it within allowed HTTP format boundaries)
 * Dispatch the resulting HTTP messages ansynchronously towards one or more recipients (URLs) using a variety of HTTP connection and authentication mechanisms (such as AWS v4 signature)
 * If needed retry sending the message several times
+
+## Features
+
+### Extensibility
+
+Pigeon supports user-defined Programmability extensions in a form of Plugins written using Groovy script.\
+The below types of plugins are supported.
+
+#### Output plugins
+
+Output plugins are used to convert a free-form enqueued textual message into an HTTP message.\
+Output plugins have full control on the resulting HTTP body, headers and URL.\
