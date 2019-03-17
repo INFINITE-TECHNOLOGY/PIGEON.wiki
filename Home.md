@@ -1,4 +1,4 @@
-# Infinite Technology ♾ Pigeon 🕊
+# Infinite Technology ∞ Pigeon 🕊
 
 > Post **`pigeons`** have been (and sometimes still are) extensively used for quick delivery of paper-based messages (such as text, drawings, maps) - thus the project name: **`Pigeon`**.
 
