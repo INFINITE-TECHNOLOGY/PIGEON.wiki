@@ -1,14 +1,19 @@
 # Infinite Technology ♾ Pigeon 🕊
 
+> Post **`pigeons`** have been (and sometimes still are) extensively used for quick delivery of paper-based messages (such as text, drawings, maps) - thus the project name: **`Pigeon`**.
+
 ## Purpose
 
-Pigeon is an HTTP Message Broker.
+Pigeon is an end-user server application (HTTP Message Broker) designed for distribution of text messages in HTTP format.
 
-It allows to:
-* Accept a textual message in a **free format** (it can be anything - XML, JSON, TLV, Base64, etc) from external source using "enqueue" REST API
-* Convert it into one or more HTTP messages with a specified body/query string parameters using appropriate Plugins
-  - HTTP message attributes such as Headers, Body, URL are controlled by the Plugin and there are **no constraints** on the produced output (as long as it within allowed HTTP format boundaries)
-* Dispatch the resulting HTTP messages ansynchronously towards one or more recipients (URLs) using a variety of HTTP connection and authentication mechanisms (such as AWS v4 signature)
+## In short
+
+Pigeon allows to:
+
+* Accept a text message in a free format (it can be anything - XML, JSON, TLV, Base64, etc) from external source using "enqueue" REST API or direct DB insert by external app
+* Convert it into one or more HTTP messages with a specified body/query string parameters using one of the Plugins (written in Groovy Script)
+  - HTTP message attributes such as Headers, Body, URL are controlled by the Plugin and there are no constraints on the produced output (as long as it within allowed HTTP format boundaries)
+* Send the resulting HTTP messages ansynchronously to one or more recipients (URLs) using a variety of HTTP connection and authentication mechanisms (such as AWS v4 signature)
 * If needed retry sending the message several times
 
 ## Features
