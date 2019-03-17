@@ -22,9 +22,11 @@ Pigeon allows to:
 
 Pigeon supports programmability extension in a form of user-defined Plugins written using Groovy script.
 
+#### Plugins
+
 The below types of plugins are supported.
 
-#### Output plugins
+##### Output plugins
 
 Output plugins are used to convert a free-form enqueued textual message into an HTTP message.
 
