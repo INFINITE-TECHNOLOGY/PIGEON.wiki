@@ -28,7 +28,7 @@ The below types of plugins are supported.
 
 ##### Output plugins
 
-Output plugins are used to convert a free-form enqueued textual message into an HTTP message.
+Output plugins are used to convert a free-form enqueued text message into an HTTP message.
 
 Output plugins have full control on the resulting HTTP body, headers and URL.
 
