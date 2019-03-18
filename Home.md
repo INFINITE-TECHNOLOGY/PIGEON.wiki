@@ -155,6 +155,10 @@ You can use the [sample Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGE
 
 ### `Bobbin.json`
 
+> ❗ `Pigeon` comes with a pre-defined well-structured logging configuration.<br/>
+Therefore this step is required only if you need to tweak the logging configuration.<br/>
+Refer to the [Default Bobbin.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/resources/Bobbin.json) used by `Pigeon`.
+
 `Pigeon` is using [Bobbin](https://github.com/INFINITE-TECHNOLOGY/BOBBIN) - a revolutionary Java/Groovy Slf4j Logger.
 
 For details on how to configure `Bobbin.json` refer to [Bobbin Documentation](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki)
