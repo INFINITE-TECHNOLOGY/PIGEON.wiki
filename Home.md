@@ -49,7 +49,7 @@ Example output plugin: [SMSGlobal plugin]()
 ### Service installation
 
 > ❗ This step is optional and is recommended for Production and unattended test environments.<br/>
-You can directly run using [Command-line](#Running from command-line)
+You can directly run using [Command-line](#running-from-command-line)
 
 #### Windows
 
