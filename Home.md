@@ -44,6 +44,7 @@ Example output plugin: [SMSGlobal plugin]()
 
 2. On the same page scroll down to the `Downloads` section
 3. Click on `pigeon-app-<version>.jar` to start the download
+4. Rename the file to `pigeon.jar`
 
 ### Service installation
 
