@@ -90,6 +90,30 @@ Follow operating system documentation to install `Pigeon` `jar` as a service.
 
 ### `application.properties`
 
+In the `Pigeon` working directory, create file `application.properties`.
+
+Define the below mandatory properties (refer to sample [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/resources/application.properties) file):
+
+#### Pigeon configuration paths
+
+```
+pigeonConfFile=./conf/Pigeon.json
+pigeonOutPluginsDir=./conf/plugins/output/
+pigeonInputPluginsRestDir=./conf/plugins/input/rest/
+pigeonInputPluginsHttpDir=./conf/plugins/input/http/
+```
+
+#### Database connection credentials
+
+> ❗ Refer to your JDBC connector provider documentation for details on how to configure the connections credentials.<br/>
+Below example is demonstrating the case for MySQL connector only.
+
+```
+#spring.datasource.url=jdbc:mysql://ip:port/db
+#spring.datasource.username=username
+#spring.datasource.password=password
+```
+
 ### `Pigeon.json`
 
 ### `Bobbin.json`
