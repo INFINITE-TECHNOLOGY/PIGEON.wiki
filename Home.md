@@ -118,6 +118,33 @@ spring.datasource.username=username
 spring.datasource.password=password
 ```
 
+#### Web Application settings
+
+Define how `Pigeon` will expose its Web services:
+
+```
+spring.data.rest.base-path=/pigeon
+server.contextPath=/pigeon
+server.port = 8089
+```
+
+#### JPA Hibernate DDL mode
+
+> ❗❗❗ Recommended value is *update*.<br/>
+Data loss can happen when other values are used.
+
+```
+spring.jpa.hibernate.ddl-auto=update
+```
+
+#### Other settings
+
+```
+spring.banner.image.width=30
+spring.banner.image.height=20
+spring.jackson.serialization.indent_output=true
+```
+
 ### `Pigeon.json`
 
 ### `Bobbin.json`
