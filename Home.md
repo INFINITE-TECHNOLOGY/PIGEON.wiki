@@ -147,6 +147,12 @@ spring.jackson.serialization.indent_output=true
 
 ### `Pigeon.json`
 
+Create a file `Pigeon.json` in the [previously configured path](#pigeon-configuration-paths).
+
+Refer to [Pigeon.json Wiki article](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) for details on the file structure and configuration.
+
+You can use the [sample Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/Pigeon.json).
+
 ### `Bobbin.json`
 
 ## Running
