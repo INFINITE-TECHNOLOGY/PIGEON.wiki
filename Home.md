@@ -84,7 +84,7 @@ Follow operating system documentation to install `Pigeon` `jar` as a service.
 
 2. Deploy it into same directory as `pigeon.jar`.
 
-> Note: refer to documentation of your DBMS/JDBC provider for more details.
+> Note: refer to documentation of your DBMS/JDBC driver for more details.
 
 ## Configuration
 
@@ -109,7 +109,7 @@ The below parameters are required if you have [installed JDBC connector JAR](#da
 
 If you are using default in-memory H2 DB (not recommended for Production/Test) - these parameters are optional.
 
-> ❗ Refer to your JDBC connector provider documentation for details on how to configure the connections credentials.<br/>
+> ❗ Refer to your JDBC driver documentation for details on how to configure the connections credentials.<br/>
 Below example is demonstrating the case for MySQL connector only.
 
 ```
