@@ -90,6 +90,8 @@ Follow operating system documentation to install `Pigeon` `jar` as a service.
 
 ### `application.properties`
 
+> ❗ Refer to `Spring` and `Spring Boot` documentation for details on supported configuration in `application.properties`.
+
 In the `Pigeon` working directory, create file `application.properties`.
 
 Define the below mandatory properties (refer to sample [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/resources/application.properties) file):
