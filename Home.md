@@ -46,6 +46,18 @@ Example output plugin: [SMSGlobal plugin]()
 3. Click on `pigeon-app-<version>.jar` to start the download
 4. Rename the file to `pigeon.jar`
 
+### Running from command-line
+
+Refer to documentation of command-line of your operating system for exact syntax.
+
+Example for Windows:
+
+> ❗ Recommended Java Heap size parameters: at least `-Xms1000m  -Xmx1500m`
+
+```
+"C:\Program Files\Java\jdk1.8.0_181\bin\java" -Xms1000m  -Xmx1500m -jar "pigeon.jar"
+```
+
 ### Service installation
 
 #### Windows
