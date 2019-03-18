@@ -130,7 +130,7 @@ server.port = 8089
 
 #### JPA Hibernate DDL mode
 
-> ❗❗❗ Recommended value is *update*.<br/>
+> ❗❗❗ Recommended value is **update**.<br/>
 Data loss can happen when other values are used.
 
 ```
