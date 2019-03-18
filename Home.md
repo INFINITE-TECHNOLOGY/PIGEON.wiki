@@ -75,6 +75,16 @@ Install `Pigeon` as Windows service following instructions (using instructions: 
 
 Follow operating system documentation to install `Pigeon` `jar` as a service.
 
+### Database connector
+
+> ❗ By default `Pigeon` comes with `H2` in-memory database.<br/> While suitable for trying and certain testing cases, it is highly recommended (with `H2` DB data is lost when `Pigeon` is restarted) to use stand-alone database.
+
+1. Download JAR DB connector as per your DB provider (e.g. mysql-connector-java-8.0.13.jar)
+
+2. Deploy it into same directory as `pigeon.jar`.
+
+> Note: refer to documentation of your DBMS for more details.
+
 ## Configuration
 
 ### `application.properties`
