@@ -46,19 +46,10 @@ Example output plugin: [SMSGlobal plugin]()
 3. Click on `pigeon-app-<version>.jar` to start the download
 4. Rename the file to `pigeon.jar`
 
-### Running from command-line
-
-Refer to documentation of command-line of your operating system for exact syntax.
-
-Example for Windows:
-
-> ❗ Recommended Java Heap size parameters: at least `-Xms1000m  -Xmx1500m`
-
-```
-"C:\Program Files\Java\jdk1.8.0_181\bin\java" -Xms1000m  -Xmx1500m -jar "pigeon.jar"
-```
-
 ### Service installation
+
+> ❗ This step is optional and is recommended for Production and unattended test environments.<br/>
+You can directly run using [Command-line](#Running from command-line)
 
 #### Windows
 
@@ -80,6 +71,30 @@ Install `Pigeon` as Windows service following instructions (using instructions: 
 </service>
 ```
 
-#### Other operating systems
+## Configuration
+
+### `application.properties`
+
+### `Pigeon.json`
+
+### `Bobbin.json`
+
+## Running
+
+### Running from command-line
+
+Refer to documentation of command-line of your operating system for exact syntax.
+
+Example for Windows:
+
+> ❗ Recommended Java Heap size parameters: at least `-Xms1000m  -Xmx1500m`
+
+```
+"C:\Program Files\Java\jdk1.8.0_181\bin\java" -Xms1000m  -Xmx1500m -jar "pigeon.jar"
+```
+
+
+
+##### Other operating systems
 
 Follow operating system documentation to install `Pigeon` `jar` as a service.
