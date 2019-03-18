@@ -107,7 +107,7 @@ pigeonInputPluginsHttpDir=./conf/plugins/input/http/
 
 The below parameters are required if you have [installed JDBC connector JAR](#database-connector).
 
-If you are using default in-memory H2 DB (not recommended for Production/Test) - these steps are optional.
+If you are using default in-memory H2 DB (not recommended for Production/Test) - these parameters are optional.
 
 > ❗ Refer to your JDBC connector provider documentation for details on how to configure the connections credentials.<br/>
 Below example is demonstrating the case for MySQL connector only.
@@ -151,9 +151,17 @@ Create a file `Pigeon.json` in the [previously configured path](#pigeon-configur
 
 Refer to [Pigeon.json Wiki article](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) for details on the file structure and configuration.
 
-You can use the [sample Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/Pigeon.json).
+You can use the [sample Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/Pigeon.json) as a start.
 
 ### `Bobbin.json`
+
+`Pigeon` is using [Bobbin](https://github.com/INFINITE-TECHNOLOGY/BOBBIN) - a revolutionary Java/Groovy Slf4j Logger.
+
+For details on how to configure `Bobbin.json` refer to [Bobbin Documentation](https://github.com/INFINITE-TECHNOLOGY/BOBBIN/wiki)
+
+> `Bobbin.json` should be placed in the `Pigeon` Working directory.
+
+### `Carburetor.json`
 
 ## Running
 
