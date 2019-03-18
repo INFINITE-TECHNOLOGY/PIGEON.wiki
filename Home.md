@@ -4,11 +4,11 @@
 
 ## Purpose
 
-Pigeon is an end-user server application (HTTP Message Broker) designed for distribution of text messages in HTTP format.
+`Pigeon` is an end-user server application (HTTP Message Broker) designed for distribution of text messages in HTTP format.
 
 ## In short
 
-Pigeon allows to:
+`Pigeon` allows to:
 
 * Accept a text message in a free format (it can be anything - XML, JSON, TLV, Base64, etc) from external source using "enqueue" REST API or direct DB insert by external app
 * Convert it into one or more HTTP messages with a specified body/query string parameters using one of the Plugins (written in Groovy Script)
@@ -20,7 +20,7 @@ Pigeon allows to:
 
 ### Extensibility
 
-Pigeon supports programmability extension in a form of user-defined Plugins written using Groovy script.
+`Pigeon` supports programmability extension in a form of user-defined Plugins written using Groovy script.
 
 #### Plugins
 
