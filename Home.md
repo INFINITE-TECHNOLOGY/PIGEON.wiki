@@ -105,13 +105,17 @@ pigeonInputPluginsHttpDir=./conf/plugins/input/http/
 
 #### Database connection credentials
 
+The below parameters are required if you have [installed JDBC connector JAR](#database-connector).
+
+If you are using default in-memory H2 DB (not recommended for Production/Test) - these steps are optional.
+
 > ❗ Refer to your JDBC connector provider documentation for details on how to configure the connections credentials.<br/>
 Below example is demonstrating the case for MySQL connector only.
 
 ```
-#spring.datasource.url=jdbc:mysql://ip:port/db
-#spring.datasource.username=username
-#spring.datasource.password=password
+spring.datasource.url=jdbc:mysql://ip:port/db
+spring.datasource.username=username
+spring.datasource.password=password
 ```
 
 ### `Pigeon.json`
