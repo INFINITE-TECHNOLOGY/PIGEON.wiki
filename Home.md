@@ -44,3 +44,29 @@ Example output plugin: [SMSGlobal plugin]()
 
 2. On the same page scroll down to the `Downloads` section
 3. Click on `pigeon-app-<version>.jar` to start the download
+
+### Service installation
+
+#### Windows
+
+Install `Pigeon` as Windows service following instructions (using instructions: https://dzone.com/articles/spring-boot-as-a-windows-service-in-5-minutes)
+
+##### Sample `pigeon.xml`
+
+> ❗ Recommended Java Heap size parameters: at least `-Xms1000m  -Xmx1500m`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<service>
+    <id>Pigeon</id>
+    <name>Pigeon</name>
+    <description>Pigeon Windows Service</description>
+    <executable>"C:\Program Files\Java\jdk1.8.0_181\bin\java"</executable>
+    <arguments>-Xms1000m  -Xmx1500m -jar "pigeon.jar"</arguments>	
+    <logmode>rotate</logmode>
+</service>
+```
+
+#### Other operating systems
+
+Follow operating system documentation to install `Pigeon` `jar` as a service.
