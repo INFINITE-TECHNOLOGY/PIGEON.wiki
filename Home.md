@@ -33,3 +33,14 @@ Output plugins are used to convert a free-form enqueued text message into an HTT
 Output plugins have full control on the resulting HTTP body, headers and URL.
 
 Example output plugin: [SMSGlobal plugin]()
+
+## Installation
+
+### Download jar
+
+1. Open latest version of `pigeon-app` on Bintray:
+
+[ ![Download](https://api.bintray.com/packages/infinite-technology/m2/pigeon-app/images/download.svg) ](https://bintray.com/infinite-technology/m2/pigeon-app/_latestVersion)
+
+2. On the same page scroll down to the `Downloads` section
+3. Click on `pigeon-app-<version>.jar` to start the download
