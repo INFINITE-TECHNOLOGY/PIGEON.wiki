@@ -49,7 +49,7 @@ Example output plugin: [SMSGlobal plugin]()
 ### Service installation
 
 > ❗ This step is optional and is recommended for Production and unattended test environments.<br/>
-You can directly run using [Command-line](#running-from-command-line)
+You can directly run `Pigeon` using [Command-line](#running-from-command-line).
 
 #### Windows
 
@@ -70,6 +70,10 @@ Install `Pigeon` as Windows service following instructions (using instructions: 
     <logmode>rotate</logmode>
 </service>
 ```
+
+#### Other operating systems
+
+Follow operating system documentation to install `Pigeon` `jar` as a service.
 
 ## Configuration
 
@@ -93,8 +97,6 @@ Example for Windows:
 "C:\Program Files\Java\jdk1.8.0_181\bin\java" -Xms1000m  -Xmx1500m -jar "pigeon.jar"
 ```
 
+### Running as a service
 
-
-##### Other operating systems
-
-Follow operating system documentation to install `Pigeon` `jar` as a service.
+After `Pigeon` is installed [as a service](#service-installation), you can start `Pigeon` service as per Operating System documentation.
