@@ -214,6 +214,29 @@ For more details refer to:
 * [Carburetor Transformation Rules](https://github.com/INFINITE-TECHNOLOGY/CARBURETOR/wiki#transformation-rules)
 * [Default Caburetor Level](https://github.com/INFINITE-TECHNOLOGY/CARBURETOR/wiki#default-carburetor-level)
 
+### Plugins
+
+You can develop your own plugins or use a variety of community plugins available in [Pigeon Plugins Repository](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS).
+
+However it is recommended to deploy a bare minimum set of plugins used for self-diagnostic and health-check of `Pigeon`.
+
+The plugins are placed as per [Pigeon Configuration Paths](#pigeon-configuration-paths).
+
+The relative directory structure of Plugins normally is the following:
+
+* `{Pigeon Home}`
+  * `plugins`
+    * `input`
+      * `http`
+      * `rest`
+    * `output`
+
+For detailed information on `Pigeon Plugins` please refer to [Plugins Page](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins).
+
+#### Recommended Input Plugins
+
+#### Recommended Output Plugins
+
 ## Running
 
 ### Running from command-line
