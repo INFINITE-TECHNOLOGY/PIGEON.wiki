@@ -66,7 +66,7 @@ Install `Pigeon` as Windows service following instructions (using instructions: 
     <name>Pigeon</name>
     <description>Pigeon Windows Service</description>
     <executable>"C:\Program Files\Java\jdk1.8.0_181\bin\java"</executable>
-    <arguments>-Xms1000m  -Xmx1500m -jar "pigeon.jar"</arguments>	
+    <arguments>-Xms1000m -Xmx1500m -cp "pigeon.jar" -Dloader.path=lib org.springframework.boot.loader.PropertiesLauncher</arguments>	
     <logmode>rotate</logmode>
 </service>
 ```
@@ -84,7 +84,7 @@ Follow operating system documentation to install `Pigeon` `jar` as a service.
 
 1. Download JAR JDBC connector supporting your DBMS (e.g. mysql-connector-java-8.0.13.jar)
 
-2. Deploy it into same directory as `pigeon.jar`.
+2. Deploy it into same `{Pigeon Home}/lib` directory (create it first).
 
 > Note: refer to documentation of your DBMS/JDBC driver for more details.
 
