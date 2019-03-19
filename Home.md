@@ -77,7 +77,9 @@ Follow operating system documentation to install `Pigeon` `jar` as a service.
 
 ### Database connector
 
-> ❗ By default `Pigeon` comes with `H2` in-memory database.<br/> While suitable for trying and certain testing cases, it is highly recommended (with `H2` DB data is lost when `Pigeon` is restarted) to use stand-alone database.<br/>
+> ❇ `Optional Step (recommended)`
+
+> By default `Pigeon` comes with `H2` in-memory database.<br/> While suitable for trying and certain testing cases, it is highly recommended (with `H2` DB data is lost when `Pigeon` is restarted) to use stand-alone database.<br/>
 `Pigeon` is using JPA which allows using a variety of JDBC connectors.
 
 1. Download JAR JDBC connector supporting your DBMS (e.g. mysql-connector-java-8.0.13.jar)
@@ -89,6 +91,8 @@ Follow operating system documentation to install `Pigeon` `jar` as a service.
 ## Configuration
 
 ### `application.properties`
+
+> ❇ `Optional Step (recommended)`
 
 > ❗ Refer to `Spring` and `Spring Boot` documentation for details on supported configuration in `application.properties`.
 
@@ -132,7 +136,7 @@ server.port = 8089
 
 #### JPA Hibernate DDL mode
 
-> ❗❗❗ Recommended value is **update**.<br/>
+> ❗ Recommended value is **update**.<br/>
 Data loss can happen when other values are used.
 
 ```
@@ -149,6 +153,8 @@ spring.jackson.serialization.indent_output=true
 
 ### `Pigeon.json`
 
+> ❗ `Mandatory Step`
+
 Create a file `Pigeon.json` in the [previously configured path](#pigeon-configuration-paths).
 
 Refer to [Pigeon.json Wiki article](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) for details on the file structure and configuration.
@@ -157,7 +163,9 @@ You can use the [sample Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGE
 
 ### `Bobbin.json`
 
-> ❗ `Pigeon` comes with a pre-defined well-structured logging configuration.<br/>
+> ❇ `Optional Step`
+
+> `Pigeon` comes with a pre-defined well-structured logging configuration.<br/>
 Therefore this step is required only if you need to tweak the logging configuration.<br/>
 Refer to the [Default Bobbin.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/resources/Bobbin.json) used by `Pigeon`.
 
@@ -168,6 +176,8 @@ For details on how to configure `Bobbin.json` refer to [Bobbin Documentation](ht
 > `Bobbin.json` should be placed in the `Pigeon` Working directory.
 
 ### `Carburetor.json`
+
+> ❇ `Optional Step`
 
 `Pigeon` allows usage of `@BlackBox` annotation in the `Pigeon plugins` user code.
 
