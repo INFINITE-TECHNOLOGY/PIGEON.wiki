@@ -75,6 +75,9 @@ Install `Pigeon` as Windows service following instructions (using instructions: 
 
 Follow operating system documentation to install `Pigeon` `jar` as a service.
 
+> ❗ It is needed to set `loader.path` to `lib`. Refer to Windows example.
+> Recommended Java Heap size parameters: at least `-Xms1000m  -Xmx1500m`
+
 ### Database connector
 
 > ❇ `Optional Step (recommended)`
@@ -217,12 +220,13 @@ For more details refer to:
 
 Refer to documentation of command-line of your operating system for exact syntax.
 
+> ❗ It is needed to set `loader.path` to `lib`. Refer to Windows example.
+> Recommended Java Heap size parameters: at least `-Xms1000m  -Xmx1500m`
+
 Example for Windows:
 
-> ❗ Recommended Java Heap size parameters: at least `-Xms1000m  -Xmx1500m`
-
 ```
-"C:\Program Files\Java\jdk1.8.0_181\bin\java" -Xms1000m  -Xmx1500m -jar "pigeon.jar"
+"C:\Program Files\Java\jdk1.8.0_181\bin\java" -Xms1000m  -Xmx1500m -cp "pigeon.jar" -Dloader.path=lib org.springframework.boot.loader.PropertiesLauncher
 ```
 
 ### Running as a service
