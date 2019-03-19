@@ -169,6 +169,38 @@ For details on how to configure `Bobbin.json` refer to [Bobbin Documentation](ht
 
 ### `Carburetor.json`
 
+`Pigeon` allows usage of `@BlackBox` annotation in the `Pigeon plugins` user code.
+
+With the `BlackBox` the users don't have to worry about writing logging code in the `Pigeon plugins` - it is automatically generated.
+
+All you need to do is to place `@BlackBox` annotation on the needed methods.
+
+For more details refer to [BlackBox Documentation](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX/wiki).
+
+The granularity of logging can be controlled using externalized configuration: `Carburetor.json`.
+
+Place the `Carburetor.json` in the `Pigeon` working directory and define its contents:
+
+```json
+{
+    "defaultLevel": "EXPRESSION"
+}
+```
+
+You can set `defaultLevel` to one of 5 values:
+1. NONE
+2. ERROR
+3. METHOD
+4. STATEMENT
+5. EXPRESSION
+
+For more details refer to:
+* [BlackBox Documentation](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX/wiki)
+* [Carburetor Documentation](https://github.com/INFINITE-TECHNOLOGY/CARBURETOR/wiki)
+* [Carburetor Levels](https://github.com/INFINITE-TECHNOLOGY/CARBURETOR/wiki#carburetor-levels)
+* [Carburetor Transformation Rules](https://github.com/INFINITE-TECHNOLOGY/CARBURETOR/wiki#transformation-rules)
+* [Default Caburetor Level](https://github.com/INFINITE-TECHNOLOGY/CARBURETOR/wiki#default-carburetor-level)
+
 ## Running
 
 ### Running from command-line
