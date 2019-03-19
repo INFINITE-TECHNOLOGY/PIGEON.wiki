@@ -229,6 +229,59 @@ Example for Windows:
 "C:\Program Files\Java\jdk1.8.0_181\bin\java" -Xms1000m  -Xmx1500m -cp "pigeon.jar" -Dloader.path=lib org.springframework.boot.loader.PropertiesLauncher
 ```
 
+#### Sample run output
+
+If everything is configured properly you will see output similar to the below:
+
+```
+Bobbin          : main: Application working dir: C:\AP\CATEGORIZED\PIGEON
+Bobbin          : main: Searching for Bobbin.json in: ./Bobbin.json (full path: C:\AP\CATEGORIZED\PIGEON\Bobbin.json)
+Bobbin          : main: Not found.
+Bobbin          : main: Searching for Bobbin.json in application resource files using Thread classloader.
+Bobbin          : main: Found: jar:file:/C:/AP/CATEGORIZED/PIGEON/pigeon.jar!/BOOT-INF/lib/pigeon-lib-1.0.0-RC2.jar!/Bobbin.json
+SLF4J: Bobbin: main            : application working dir: C:\AP\CATEGORIZED\PIGEON
+
+
+                             @ @
+                        @   @@ @
+                       @@ @@@@
+                      @@@@@@@@ @
+                     @@@@@@@@@
+                   @@@@@@@@@@@
+   @              @@@@@@@@@@@@@
+                @@@@@@@@@@@@@
+      @@@      @@@@@@@@@@@@@@
+    @@&  @@@@@ @@@@@@@@@@@@@
+       @@@@@@@@@@@@@@@@@@@@8
+           @@@@@@@@@@@@@@:
+           @@@@@@@@@@@@
+            @@@@@@@@@@
+              @@@@@@@@@@
+                    @@@@@@
+                      @@@@@@@@
+                       @@@@@@
+                       @@@@@
+                        @@@
+
+////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////
+Infinite Technology Pigeon v1.0.0
+https://i-t.io/Pigeon
+https://github.com/INFINITE-TECHNOLOGY/PIGEON
+////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////
+Mar 19, 2019 1:28:47 PM org.apache.catalina.core.StandardService startInternal
+INFO: Starting service [Tomcat]
+Mar 19, 2019 1:28:47 PM org.apache.catalina.core.StandardEngine startInternal
+INFO: Starting Servlet Engine: Apache Tomcat/9.0.13
+Mar 19, 2019 1:28:47 PM org.apache.catalina.core.AprLifecycleListener lifecycleEvent
+INFO: The APR based Apache Tomcat Native library which allows optimal performance in production environments was not found on the java.library.path: [C:\Program Files\Java\jdk1.8.0_181\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\ProgramData\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\PROGRA~2\Groovy\GROOVY~1.10\bin;C:\Program Files (x86)\PuTTY\;C:\Program Files (x86)\Skype\Phone\;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Users\anton.pryamostanov\scoop\shims;C:\Users\anton.pryamostanov\AppData\Local\Microsoft\WindowsApps;C:\Users\anton.pryamostanov\AppData\Local\Programs\Git\cmd;C:\Users\anton.pryamostanov\AppData\Roaming\npm;.]
+Mar 19, 2019 1:28:47 PM org.apache.catalina.core.ApplicationContext log
+INFO: Initializing Spring embedded WebApplicationContext
+2019-03-19 13:28:53:304|warn|main|org.springframework.boot.autoconfigure.orm.jpa.JpaBaseConfiguration$JpaWebConfiguration$JpaWebMvcConfiguration|spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning|null;null
+2019-03-19 13:28:53:950|warn|main|org.springframework.boot.autoconfigure.groovy.template.GroovyTemplateAutoConfiguration|Cannot find template location: classpath:/templates/ (please add some templates, check your Groovy configuration, or set spring.groovy.template.check-template-location=false)|null;null
+```
+
 ### Running as a service
 
 After `Pigeon` is installed [as a service](#service-installation), you can start `Pigeon` service as per Operating System documentation.
