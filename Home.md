@@ -52,6 +52,23 @@ Such data as detailed HTTP message interchange logs is available in a readable f
 
 `Pigeon` provides extensible capabilities for self-test and diagnostics using `SelfTest` plugin - allow to easily check the health of the application.
 
+### Closed loop copies
+
+`Pigeon` can easily be configured for sending a copy of outgoing HTTP message to itself - preserving all the message attributes.
+
+This is useful for monitoring and troubleshooting purposes, when external server is unavailable or there is uncertainty in the validity of outgoing message.
+
+In this scenario `Pigeon` acts as a Mock server for itself.
+
+### Security
+
+Currently `Pigeon` supports the following mechanisms for HTTP authentication:
+
+* Basic authentication
+* AWS v4 signing
+
+Additionally `Pigeon` easily supports `HTTP` as well as unsecure (self-signed certificates) `HTTPS` connections for test environments - something which normally causes a headache in Java applications.
+
 ### DBMS-agnostic
 
 `Pigeon` uses Spring Data repositories (Hibernate JPA) and allows externalized configuration and change of JDBC driver by placing the needed JAR in the `lib` directory.
