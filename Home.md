@@ -233,9 +233,24 @@ The relative directory structure of Plugins normally is the following:
 
 For detailed information on `Pigeon Plugins` please refer to [Plugins Page](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins).
 
-#### Recommended Input Plugins
+#### Recommended REST Input Plugins
+
+Place [SelfTest](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/input/rest/SelfTest.groovy) and 
+[EchoTest](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/input/rest/EchoTest.groovy) plugins into:
+
+* `{Pigeon Home}`
+  * `plugins`
+    * `input`
+      * `rest`
 
 #### Recommended Output Plugins
+
+Place [PASSTHROUGH_GET](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/output/PASSTHROUGH_GET.groovy) and 
+[PASSTHROUGH_POST](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/output/PASSTHROUGH_POST.groovy) plugins into:
+
+* `{Pigeon Home}`
+  * `plugins`
+    * `output`
 
 ## Running
 
