@@ -22,17 +22,47 @@
 
 `Pigeon` supports programmability extension in a form of user-defined Plugins written using Groovy script.
 
-#### Plugins
+Please refer to [Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins) page for details on `Pigeon Plugins`.
 
-The below types of plugins are supported.
+### Performance
 
-##### Output plugins
+`Pigeon` can be explicitly configured to use a finite number of sender threads - for optimizing the performance and preventing overloading the external recipient server in case of large number of messages.
 
-Output plugins are used to convert a free-form enqueued text message into an HTTP message.
+The messages are delivered in parallel to each other, but not exceeding a defined number at a time.
 
-Output plugins have full control on the resulting HTTP body, headers and URL.
+### Scalability
 
-Example output plugin: [SMSGlobal plugin]()
+The above configuration can be scaled up by increasing the number of sender threads - to address increased traffic over the time.
+
+Furthermore - additional sending URLs can be added without affecting or interfering with delivery of messages to existing URLs.
+
+`Pigeon` is fully multi-threaded application with a granularity of one thread oriented to take care of one URL at a time.
+
+### Retries
+
+If the external server (URL) is not responding - `Pigeon` will retry sending message several times over a period of time.
+
+### Monitoring REST API
+
+`Pigeon` provides a complete picture of its data via Spring Data Rest HATEOAS repositories and custom endpoints.
+
+Such data as detailed HTTP message interchange logs is available in a readable form (using `YAML` format) including HTTP Headers, URL and Body.
+
+### Self-test diagnostics
+
+`Pigeon` provides extensible capabilities for self-test and diagnostics using `SelfTest` plugin - allow to easily check the health of the application.
+
+### DBMS-agnostic
+
+`Pigeon` uses Spring Data repositories (Hibernate JPA) and allows externalized configuration and change of JDBC driver by placing the needed JAR in the `lib` directory.
+
+### Ultimate logging
+
+`Pigeon` uses [Bobbin](https://i-t.io/Bobbin/) Slf4j Logger with a pre-defined well-structured configuretion.
+
+It provides unprecedented level of insight and ease of analyzing the log data written in a logically grouped files.
+
+Furthermore, `Pigeon` enables usage of [BlackBox](https://i-t.io/BlackBox/) in the user-defined `Pigeon Plugins` - with help of that you literally do not have to write any debug code at all anymore!
 
 ## Installation
 
