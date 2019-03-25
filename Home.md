@@ -2,6 +2,51 @@
 
 > Post **`pigeons`** have been (and sometimes still are) extensively used for quick delivery of paper-based messages (such as text, drawings, maps) - thus the project name: **`Pigeon`**.
 
+## Contents
+
+- [Infinite Technology ∞ Pigeon 🕊](#infinite-technology---pigeon---)
+  * [Purpose](#purpose)
+  * [In short](#in-short)
+  * [Features](#features)
+    + [Extensibility](#extensibility)
+    + [Performance](#performance)
+    + [Scalability](#scalability)
+    + [Retries](#retries)
+    + [Monitoring REST API](#monitoring-rest-api)
+    + [Self-test diagnostics](#self-test-diagnostics)
+    + [Closed loop copies](#closed-loop-copies)
+    + [Security](#security)
+    + [DBMS-agnostic](#dbms-agnostic)
+    + [Ultimate logging](#ultimate-logging)
+  * [Installation](#installation)
+    + [Download jar](#download-jar)
+    + [Service installation](#service-installation)
+      - [Windows](#windows)
+        * [Sample `pigeon.xml`](#sample--pigeonxml-)
+      - [Other operating systems](#other-operating-systems)
+    + [Database connector](#database-connector)
+  * [Configuration](#configuration)
+    + [`application.properties`](#-applicationproperties-)
+      - [Pigeon configuration paths](#pigeon-configuration-paths)
+      - [Database connection credentials](#database-connection-credentials)
+      - [Web Application settings](#web-application-settings)
+      - [JPA Hibernate DDL mode](#jpa-hibernate-ddl-mode)
+      - [Other settings](#other-settings)
+    + [`Pigeon.json`](#-pigeonjson-)
+    + [`Bobbin.json`](#-bobbinjson-)
+    + [`Carburetor.json`](#-carburetorjson-)
+    + [Plugins](#plugins)
+      - [Recommended REST Input Plugins](#recommended-rest-input-plugins)
+      - [Recommended Output Plugins](#recommended-output-plugins)
+  * [Running](#running)
+    + [Running from command-line](#running-from-command-line)
+      - [Sample run output](#sample-run-output)
+    + [Running as a service](#running-as-a-service)
+  * [Post-install Self Test](#post-install-self-test)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## Purpose
 
 `Pigeon` is an end-user server application (HTTP Message Broker) designed for distribution of text messages in HTTP format.
