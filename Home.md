@@ -26,7 +26,7 @@ Please refer to [Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plu
 
 ### Performance
 
-`Pigeon` can be explicitly configured to use a finite number of sender threads - for optimizing the performance and preventing overloading the external recipient server in case of large number of messages.
+`Pigeon` can be explicitly configured to use a pre-defined number of sender threads - for optimizing the performance and preventing overloading the external recipient server in case of large number of messages.
 
 The messages are delivered in parallel to each other, but not exceeding a defined number at a time.
 
