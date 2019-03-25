@@ -466,5 +466,4 @@ And the `readableHttpLogs` results should look like:
 
 Note: the `readableHttpLogs` is recommended to be used with `format=yaml` for readability.
 
-Now the installation of `Pigeon` is complete. You may proceed configuring [pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins), writing your own [Pigeon Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins)
- - or using plugins from [Pigeon Plugin Collection](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS).
+Now the installation of `Pigeon` is complete. You may proceed configuring [pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins), writing your own [Pigeon Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins) - or using plugins from [Pigeon Plugin Collection](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS).
