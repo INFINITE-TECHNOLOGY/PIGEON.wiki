@@ -165,7 +165,9 @@ The below parameters are required if you have [installed JDBC connector JAR](#da
 
 If you are using default in-memory H2 DB (not recommended for Production/Test) - these parameters are optional.
 
-> ❗ Refer to your JDBC driver documentation for details on how to configure the connections credentials.<br/>
+> ❗ This step is mandatory if you define `spring.datasource.*` properties in the [application.properties](#applicationproperties).
+
+> ❇ Refer to your JDBC driver documentation for details on how to configure the connections credentials.<br/>
 Below example is demonstrating the case for MySQL connector only.
 
 ```
@@ -370,3 +372,99 @@ INFO: Initializing Spring embedded WebApplicationContext
 ### Running as a service
 
 After `Pigeon` is installed [as a service](#service-installation), you can start `Pigeon` service as per Operating System documentation.
+
+## Post-install Self Test
+
+Once the installation is completed and the `Pigeon` is started, you can run the Self Test to ensure there are no sanity issues and the application is healthy.
+
+> ❇ This step requires installation of [Recommended Plugins](#recommended-rest-input-plugins)
+
+To initiate Self Test just open in browser URL:
+
+```
+http://localhost:8089/pigeon/plugins/input/rest/SelfTest?format=yaml
+```
+
+> ❇ IP, Port and context path may differ based on your [application.properties](#applicationproperties) configuration.
+
+If everything is ok, the browser will output the response of `SelfTest` Input Plugin:
+
+```yaml
+response:
+  outputMessages: http://localhost:8089/pigeon/outputMessages/search/searchByInputExternalIdAndSourceName?sourceName=SELF_TEST_PLUGIN&externalId=1553522562549
+  httpLogs: http://localhost:8089/pigeon/readableHttpLogs?format=yaml&sourceName=SELF_TEST_PLUGIN&externalId=1553522562549
+```
+
+Now navigate the above displayed URLs to ensure that all messages are having status `delivered` and review the HTTP logs.
+
+The `searchByInputExternalIdAndSourceName` results should look like:
+
+```json
+{
+  "_embedded" : {
+    "outputMessages" : [ {
+      "outputQueueName" : "SELF_TEST_ECHO_HTTP",
+      "url" : "http://localhost:8089/pigeon/plugins/input/rest/EchoTest?format=yaml",
+      "attemptsCount" : 1,
+      "status" : "delivered",
+      "outputThreadName" : "SELF_TEST_ECHO_HTTP_OUTPUT",
+      "lastSenderThreadName" : "SELF_TEST_ECHO_HTTP_OUTPUT_SENDER_1",
+      "insertTime" : "2019-03-25T14:02:42.892+0000",
+      "lastSendTime" : "2019-03-25T14:02:43.239+0000",
+      "exceptionString" : null,
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:8089/pigeon/outputMessages/1"
+        },
+        "outputMessage" : {
+          "href" : "http://localhost:8089/pigeon/outputMessages/1"
+        },
+        "httpLogs" : {
+          "href" : "http://localhost:8089/pigeon/outputMessages/1/httpLogs"
+        },
+        "inputMessage" : {
+          "href" : "http://localhost:8089/pigeon/outputMessages/1/inputMessage"
+        }
+      }
+    } ]
+  },
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:8089/pigeon/outputMessages/search/searchByInputExternalIdAndSourceName?sourceName=SELF_TEST_PLUGIN&externalId=1553522562549"
+    }
+  }
+}
+```
+
+And the `readableHttpLogs` results should look like:
+
+```yaml
+ -
+  id: 1
+  requestDate: 1553522562926
+  requestHeaders: '{Content-Type=application/json}'
+  requestBody: |-
+    {
+    "message": "Test 2019-03-25 18-02-42-534"
+    }
+  method: POST
+  url: http://localhost:8089/pigeon/plugins/input/rest/EchoTest?format=yaml
+  requestStatus: delivered
+  requestExceptionString: null
+  responseDate: 1553522563059
+  responseHeaders: '{Transfer-Encoding=chunked, null=HTTP/1.1 200, Date=Mon, 25 Mar 2019 14:02:42 GMT, Content-Type=text/yaml;charset=UTF-8}'
+  responseBody: |
+    response: |-
+      {
+      "message": "Test 2019-03-25 18-02-42-534"
+      }
+  responseStatus: 200
+  insertDate: 1553522563239
+  outputMessage: null
+  senderThreadName: SELF_TEST_ECHO_HTTP_OUTPUT_SENDER_1
+```
+
+Note: the `readableHttpLogs` is recommended to be used with `format=yaml` for readability.
+
+Now the installation of `Pigeon` is complete. You may proceed configuring [pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins), writing your own [Pigeon Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins)
+ - or using plugins from [Pigeon Plugin Collection](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS).
