@@ -28,6 +28,10 @@ Each external server URL is represented by `Output` queue.
 
 It contains an array of `InputQueue` objects:
 
+| Field                  | Type   | Default value | Description                                                                                                                                                                     |
+|------------------------|--------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| inputQueues            | Array (InputQueue) | n/a           | Array of `InputQueue` objects - `Pigeon` will spawn as many Input Threads as defined in this array (if `enableScanning` is `true`). Please refer to `InputQueue` section for details.|
+
 ```json
 {
   "inputQueues": []
@@ -50,3 +54,12 @@ If `scanningEnable` is set to `false` the `InputQueue` configuration is just use
 | pollPeriodMilliseconds | Number | 500           | If `scanningEnabled` is on - this will define the period of polling  data from `messages` table (`InputMessage` entity) by the Input Thread.                                    |
 | outputQueues           | Array  | n/a           | Array of `OutputQueue` objects - the corresponding Input Thread will  spawn as many Output Threads as defined in this array. Please refer to `OutputQueue` section for details. |
 | enableScanning         | Boolean| true          | If enabled, Pigeon will start as many `Input Threads` as `InputQueues` are defined. If disabled - the `InputQueue` configuration is just used by `enqueue` REST API.
+
+```json
+{
+  "name": "SMSGlobal",
+  "pollPeriodMilliseconds": 500,
+  "enableScanning": true,
+  "outputQueues": []
+}
+```
