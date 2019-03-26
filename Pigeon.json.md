@@ -33,3 +33,20 @@ It contains an array of `InputQueue` objects:
   "inputQueues": []
 }
 ```
+
+### `InputQueue` object
+
+`InputQueue` JSON object corresponds to the structure of [io.infinite.pigeon.conf.InputQueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/conf/InputQueue.groovy) Class.
+
+If `scanningEnabled` is set to `true` - each `InputQueue` defined under the `Configuration` spawns [Input Thread](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-threads).
+
+If `scanningEnable` is set to `false` the `InputQueue` configuration is just used by [enqueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) API.
+
+`InputQueue` contains the following fields:
+
+| Field                  | Type   | Default value | Description                                                                                                                                                                     |
+|------------------------|--------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name                   | String | n/a           | Name of the Input Queue. Defines the name of the corresponding Input Thread (appending `_INPUT`" in the end). Example: `SMSGlobal`                                              |
+| pollPeriodMilliseconds | Number | 500           | If `scanningEnabled` is on - this will define the period of polling  data from `messages` table (`InputMessage` entity) by the Input Thread.                                    |
+| outputQueues           | Array  | n/a           | Array of `OutputQueue` objects - the corresponding Input Thread will  spawn as many Output Threads as defined in this array. Please refer to `OutputQueue` section for details. |
+| enableScanning         | Boolean| true          | If enabled, Pigeon will start as many `Input Threads` as `InputQueues` are defined. If disabled - the `InputQueue` configuration is just used by `enqueue` REST API.
