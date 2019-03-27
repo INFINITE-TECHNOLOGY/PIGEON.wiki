@@ -150,7 +150,7 @@ software.amazon.ion:ion-java:1.0.2
 
 Additionally JARs deployed by the user in the `lib` directory are also available on the Classpath (e.g. MySQLConnector).
 
-## Supported Plugin Types
+## Plugin Types
 
 There are 2 types of `Pigeon Plugins` supported:
 * Input Plugins
