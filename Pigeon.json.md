@@ -30,7 +30,7 @@ It contains an array of `InputQueue` objects:
 
 | Field                  | Type   | Default value | Description                                                                                                                                                                     |
 |------------------------|--------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| inputQueues            | Array (InputQueue) | n/a           | Array of `InputQueue` objects - `Pigeon` will spawn as many Input Threads as defined in this array (if `enableScanning` is `true`). Please refer to `InputQueue` section for details.|
+| inputQueues            | Array (InputQueue) | n/a           | Array of `InputQueue` objects - `Pigeon` will spawn as many Input Threads as defined in this array (if `bulkUpload` is `true`). Please refer to `InputQueue` section for details.|
 
 ```json
 {
@@ -42,24 +42,54 @@ It contains an array of `InputQueue` objects:
 
 `InputQueue` JSON object corresponds to the structure of [io.infinite.pigeon.conf.InputQueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/conf/InputQueue.groovy) Class.
 
-If `scanningEnabled` is set to `true` - each `InputQueue` defined under the `Configuration` spawns [Input Thread](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-threads).
+Effectively `InputQueue` represents a group of `OutputQueue` objects.
 
-If `scanningEnable` is set to `false` the `InputQueue` configuration is just used by [enqueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) API.
+If `bulkUpload` is set to `true` - each `InputQueue` defined under the `Configuration` spawns [Input Thread](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-threads).
+
+If `bulkUpload` is set to `false` the `InputQueue` configuration is just used by [enqueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) API.
+
+For more information refer to [Bulk Upload](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#bulk-upload) documentation.
 
 `InputQueue` contains the following fields:
 
 | Field                  | Type   | Default value | Description                                                                                                                                                                     |
 |------------------------|--------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | name                   | String | n/a           | Name of the Input Queue. Defines the name of the corresponding Input Thread (appending `_INPUT`" in the end). Example: `SMSGlobal`                                              |
-| pollPeriodMilliseconds | Number | 500           | If `scanningEnabled` is on - this will define the period of polling  data from `messages` table (`InputMessage` entity) by the Input Thread.                                    |
+| pollPeriodMilliseconds | Number | 500           | If `bulkUpload` is on - this will define the period of polling  data from `messages` table (`InputMessage` entity) by the Input Thread.                                    |
 | outputQueues           | Array  | n/a           | Array of `OutputQueue` objects - the corresponding Input Thread will  spawn as many Output Threads as defined in this array. Please refer to `OutputQueue` section for details. |
-| enableScanning         | Boolean| true          | If enabled, Pigeon will start as many `Input Threads` as `InputQueues` are defined. If disabled - the `InputQueue` configuration is just used by `enqueue` REST API.
+| bulkUpload         | Boolean| true          | If enabled, Pigeon will start as many `Input Threads` as `InputQueues` are defined. If disabled - the `InputQueue` configuration is just used by `enqueue` REST API.
 
 ```json
 {
   "name": "SMSGlobal",
   "pollPeriodMilliseconds": 500,
-  "enableScanning": true,
+  "bulkUpload": true,
   "outputQueues": []
+}
+```
+
+### `OutputQueue` object
+
+`OutputQueue` JSON object corresponds to the structure of [io.infinite.pigeon.conf.OutputQueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/conf/OutputQueue.groovy) Class.
+
+In all cases the `OutputQueue` defines the settings on how the message is delivered to its final recipient (external server), such as URL, format, number of retries, etc.
+
+In case of Bulk Upload - [Input Thread](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-threads) starts as many [Output Threads](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#output-threads) as
+it is defined in the `outputQueues` array.
+
+Additionally in case of Bulk Upload, `OutputQueue` object defines size of [Sender Thread](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#sender-threads) Pool.
+
+```json
+{
+  "name": "SELF_TEST_ECHO_HTTP",
+  "url": "http://localhost:8089/pigeon/plugins/input/rest/EchoTest?format=yaml",
+  "maxRetryCount": 0,
+  "normalThreadCount": 4,
+  "retryThreadCount": 0,
+  "conversionModuleName": "PASSTHROUGH_POST.groovy",
+  "senderClassName": "io.infinite.pigeon.http.SenderDefaultHttp",
+  "httpProperties": {
+    "contentType": "application/json"
+  }
 }
 ```
