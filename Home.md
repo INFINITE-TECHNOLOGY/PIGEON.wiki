@@ -69,9 +69,15 @@
 
 Please refer to [Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins) page for details on `Pigeon Plugins`.
 
+### Bulk Upload
+
+`Pigeon` supports bulk upload (enqueue) of messages for sending, bypassing the `enqueue` REST API.
+
+This is achieved via direct insert into Pigeon DB - `messages` table.
+
 ### Performance
 
-`Pigeon` can be explicitly configured to use a pre-defined number of sender threads - for optimizing the performance and preventing overloading the external recipient server in case of large number of messages.
+`Pigeon` can be explicitly configured to use a pre-defined number of sender threads - for optimizing the performance and preventing overloading the external recipient server in case of large number of messages - in case of Bulk Upload.
 
 The messages are delivered in parallel to each other, but not exceeding a defined number at a time.
 
