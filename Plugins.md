@@ -152,12 +152,49 @@ Additionally JARs deployed by the user in the `lib` directory are also available
 
 ## Supported Plugin Types
 
+There are 2 types of `Pigeon Plugins` supported:
+* Input Plugins
+* Output Plugins
+
+`Pigeon Plugins` are placed on a file system according to the [Pigeon Paths Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#plugins).
+
 ### Input Plugins
 
-`Input Plugins` 
+`Input Plugins` are used to extend the `Pigeon` functionality as of a Web Application.
+
+The typical examples of such expansion are:
+* Self Test plugins
+* Mock Service plugins
+
+There are 2 types of `Input Plugins` supported:
+* Input HTTP Plugins
+* Input REST Plugins
+
+Each plugin of both of the types become available as a `resource` on the `Pigeon` URL context path.
+
+There can be multiple plugin of each type each with different `resource`.
+
+`Input Plugins` placed in the `Input Plugins` path become available as the resource on `Pigeon` URL Input plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
+```
+<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/<input plugin type>/<plugin name>
+```
 
 ### Input HTTP Plugins
+
+Plugins placed in the `Input HTTP Plugins` path become available as the resource on `Pigeon` URL HTTP plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
+```
+<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/rest/<plugin name>
+```
+
+For example:
+http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
+
+The `resource` name in the end of URL corresponds to `Plugin Name` - and to its file name on the disk (however file name has `.groovy` extension which is removed from the `resource` name.
 
 ### Input REST Plugins
 
 ### Output Plugins
+
+## Changing and adding Plugins
+
+Restart
