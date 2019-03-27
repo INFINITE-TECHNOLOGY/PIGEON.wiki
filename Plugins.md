@@ -166,20 +166,20 @@ The typical examples of such expansion are:
 * Self Test plugins
 * Mock Service plugins
 
+Each input plugin becomes available as a `resource` (with a same name as Plugin except for the file extension) on the `Pigeon` URL context path.
+
+### Input Plugin Types
+
 There are 2 types of `Input Plugins` supported:
 * Input HTTP Plugins
 * Input REST Plugins
-
-Each plugin of both of the types become available as a `resource` on the `Pigeon` URL context path.
-
-There can be multiple plugin of each type each with different `resource`.
 
 `Input Plugins` placed in the `Input Plugins` path become available as the resource on `Pigeon` URL Input plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
 ```
 <http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/<input plugin type>/<plugin name>
 ```
 
-### Input HTTP Plugins
+#### Input HTTP Plugins
 
 Plugins placed in the `Input HTTP Plugins` path become available as the resource on `Pigeon` URL HTTP plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
 ```
@@ -191,7 +191,7 @@ http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 
 The `resource` name in the end of URL corresponds to `Plugin Name` - and to its file name on the disk (however file name has `.groovy` extension which is removed from the `resource` name.
 
-### Input REST Plugins
+#### Input REST Plugins
 
 ### Output Plugins
 
