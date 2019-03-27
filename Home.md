@@ -5,10 +5,12 @@
 ## Contents
 
 - [Infinite Technology ∞ Pigeon 🕊](#infinite-technology---pigeon---)
+  * [Contents](#contents)
   * [Purpose](#purpose)
   * [In short](#in-short)
   * [Features](#features)
     + [Extensibility](#extensibility)
+    + [Bulk Upload](#bulk-upload)
     + [Performance](#performance)
     + [Scalability](#scalability)
     + [Retries](#retries)
@@ -45,7 +47,6 @@
   * [Post-install Self Test](#post-install-self-test)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 ## Purpose
 
