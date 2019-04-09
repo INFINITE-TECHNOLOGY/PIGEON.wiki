@@ -11,6 +11,7 @@
   * [Features](#features)
     + [Extensibility](#extensibility)
     + [Bulk Upload](#bulk-upload)
+    + [Duplicates prevention](#duplicates-prevention)
     + [Performance](#performance)
     + [Scalability](#scalability)
     + [Retries](#retries)
