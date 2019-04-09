@@ -94,6 +94,8 @@ Each input plugin becomes available as a URL `resource` (with a same name as Plu
 
 The `resource` name in the end of URL corresponds to `Plugin Name` - and to its file name on the disk (however file name has `.groovy` extension which is removed from the `resource` name.
 
+> ❗ Currently only `POST` and `GET` HTTP Methods are supported in all types of `Input Plugins`.
+
 #### Input HTTP Plugins
 
 `Input HTTP Plugins` are a generic form of `Input Plugin` and allow full manual control within the plugin over both HTTP Request and Response, including content type and response body.
@@ -115,12 +117,12 @@ http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 
 ##### Input HTTP Plugins Parameters Binding
 
-The following 
-
-httpServletRequest
-httpServletResponse
-inputMessageRepository
-requestBody
+| Variable name | Class   | Description |
+|---------------|---------|-------------|
+| httpServletRequest | javax.servlet.http.HttpServletRequest | Actual HttpServletRequest with the HTTP Request data such as Headers, URL |
+| httpServletResponse | javax.servlet.http.HttpServletResponse | A modifiable response that will be returned to the Client calling this `Input Plugin`.<br/>You can modify HTTP Response Headers and Body using this variable. |
+| inputMessageRepository | io.infinite.pigeon.springdatarest.repositories.InputMessageRepository | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
+| requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String. |
 
 #### Input REST Plugins
 
