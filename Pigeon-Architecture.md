@@ -1,6 +1,6 @@
 # Pigeon Architecture
 
-## Data Model
+## Entities
 
 ### Input Messages
 
