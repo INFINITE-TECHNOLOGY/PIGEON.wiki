@@ -217,8 +217,6 @@ The below parameters are required if you have [installed JDBC connector JAR](#da
 
 If you are using default in-memory H2 DB (not recommended for Production/Test) - these parameters are optional.
 
-> ❗ This step is mandatory if you define `spring.datasource.*` properties in the [application.properties](#applicationproperties).
-
 > ❇ Refer to your JDBC driver documentation for details on how to configure the connections credentials.<br/>
 Below example is demonstrating the case for MySQL connector only.
 
