@@ -23,7 +23,7 @@ The goal is to enable rapid development and deployment of the changes - if you w
 
 Each `Pigeon Plugin` is nothing more than just a file with `.groovy` extension, containing a `Groovy` script or a `Java` code (compiled by Groovy Compiler).
 
-By the `SDK` we mean a number of JAR modules already available to be used in Plugin code, as well as Plugin Parameter Binding - the input data "arguments" passed to the Plugin each time `Pigeon` runs it.
+By the `SDK` we mean a number of JAR modules already available to be used in Plugin code, as well as Plugin Parameter Binding - the input data "variables" passed to the Plugin each time `Pigeon` runs it.
 
 ### Available modules
 
@@ -40,9 +40,9 @@ In short by default the following modules are available to be used in 'Pigeon Pl
 
 Additionally JARs deployed by the user in the `lib` directory are also available on the Classpath (e.g. MySQLConnector or any other user-selected JARs).
 
-### Runtime data (arguments) plugin binding
+### Runtime data (variables) plugin binding
 
-`Pigeon` passes several objects serving as arguments to the `plugin` upon its execution.
+`Pigeon` passes several objects serving as variables to the `plugin` upon its execution.
 
 Generally the binding objects are accessed as follows from within the `plugin` code:
 
@@ -52,7 +52,7 @@ Object pluginArgument = binding.getVariable("pluginArgumentName")
 
 > ❇ `binding` is pre-defined Groovy script global variable.
 
-The available data binding arguments are specific to individual `Plugin Types` and details can be found in the below sections.
+The available data binding variables are specific to individual `Plugin Types` and details can be found in the below sections.
 
 ### Logging
 
@@ -111,7 +111,7 @@ Use `Input HTTP Plugins` when you are exactly know the supported content types t
 `Input HTTP Plugins` become available as URL resources on the below path:
 
 ```
-<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/rest/<plugin name excluding file extension>
+<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/http/<plugin name excluding file extension>
 ```
 
 For example:
@@ -124,9 +124,48 @@ http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 | httpServletRequest | [HttpServletRequest](https://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/http/HttpServletRequest.html) | Actual HttpServletRequest with the HTTP Request data such as Headers, URL |
 | httpServletResponse | [HttpServletResponse](https://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/http/HttpServletResponse.html) | A modifiable response that will be returned to the Client calling this `Input Plugin`.<br/>You can modify HTTP Response Headers and Body using this variable. |
 | inputMessageRepository | [InputMessageRepository](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/repositories/InputMessageRepository.groovy) | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
-| requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String. |
+| requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String.<br/>Note: `""` - empty String for `GET` HTTP Requests. |
 
 #### Input REST Plugins
+
+`Input REST Plugins` are a more specific form of `Input Plugin` and act upon an existing REST support within `Pigeon` (Spring REST Controller).
+
+This allows such features as automatic `content type negotiation` and Response Body serialization.
+
+However the control over the Response is more limited (comparing to `Input HTTP Plugins`): the response must object correpond to [CustomResponse](io.infinite.pigeon.springdatarest.controllers.CustomResponse) class (which is just an enclosure of any other custom reponse Object without class constraints).
+
+Furthermore - the `HttpServletResponse` is not available in the `Input REST Plugin` variable binding.
+
+Use `Input REST Plugins` when there are no explicit requirements for Response Body format and you want to benefit from the above REST API features, e.g. mocking external `Pigeon` endpoints for automatic self testing and validations:
+* [EchoTest.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/input/rest/EchoTest.groovy)
+* [SelfTest.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/input/rest/SelfTest.groovy)
+* [MockTimeout.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/input/rest/MockTimeout.groovy)
+
+`Input REST Plugins` become available as URL resources on the below path:
+
+```
+<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/rest/<plugin name excluding file extension>
+```
+
+For example:
+http://localhost:8089/pigeon/plugins/input/rest/SelfTest
+
+To specify desired response content type, pass the `format` URL Query String parameter with the supported value:
+* json
+* yaml
+
+For example:
+http://localhost:8089/pigeon/plugins/input/rest/SelfTest?format=yaml
+
+> ❇ Default format is `json`.
+
+##### Input REST Plugins Parameters Binding
+
+| Variable name | Class   | Description |
+|---------------|---------|-------------|
+| httpServletRequest | [HttpServletRequest](https://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/http/HttpServletRequest.html) | Actual HttpServletRequest with the HTTP Request data such as Headers, URL |
+| inputMessageRepository | [InputMessageRepository](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/repositories/InputMessageRepository.groovy) | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
+| requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String. |
 
 ### Output Plugins
 
