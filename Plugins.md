@@ -132,7 +132,7 @@ http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 
 This allows such features as automatic `content type negotiation` and Response Body serialization.
 
-However the control over the Response is more limited (comparing to `Input HTTP Plugins`): the response must object correpond to [CustomResponse](io.infinite.pigeon.springdatarest.controllers.CustomResponse) class (which is just an enclosure of any other custom reponse Object without class constraints).
+However the control over the Response is more limited (comparing to `Input HTTP Plugins`): the response must object correpond to [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy) class (which is just an enclosure of any other custom reponse Object without class constraints).
 
 Furthermore - the `HttpServletResponse` is not available in the `Input REST Plugin` variable binding.
 
@@ -154,7 +154,7 @@ To specify desired response content type, pass the `format` URL Query String par
 * json
 * yaml
 
-> ❇ [CustomResponse](io.infinite.pigeon.springdatarest.controllers.CustomResponse) is automatically serialized using specified format, you don't have to worry about that in the REST Plugin code.
+> ❇ [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy) is automatically serialized using specified format, you don't have to worry about that in the REST Plugin code.
 
 For example:
 http://localhost:8089/pigeon/plugins/input/rest/SelfTest?format=yaml
