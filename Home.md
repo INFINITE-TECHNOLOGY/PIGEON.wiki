@@ -79,7 +79,7 @@ This is achieved via direct insert into Pigeon DB - `messages` table.
 
 ### Duplicates prevention
 
-`Pigeon` prevents same message to be sent more than 1 time - even if it is enqueued multiple times by mistake from external system/user.
+`Pigeon` prevents same message to be sent more than 1 time (to the same URL) - even if it is enqueued multiple times by mistake from external system/user.
 
 ### Performance
 
