@@ -4,7 +4,11 @@
 
 ### Input Messages
 
+#### Input Message Statuses
+
 ### Output Messages
+
+#### Output Message Statuses
 
 ### HTTP Logs
 
