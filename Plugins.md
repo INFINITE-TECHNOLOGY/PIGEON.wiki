@@ -6,6 +6,28 @@ For general information about `Pigeon` application please refer to [Pigeon main 
 
 > ❗ Refer to a collection of open source [Pigeon Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS) for quick pick-up on SDK.
 
+## Contents
+
+- [Pigeon Plugins](#pigeon-plugins)
+  * [Contents](#contents)
+  * [Introduction](#introduction)
+  * [Pigeon Plugins SDK](#pigeon-plugins-sdk)
+    + [Available modules](#available-modules)
+    + [Runtime data (variables) plugin binding](#runtime-data--variables--plugin-binding)
+    + [Logging](#logging)
+  * [Plugin Types](#plugin-types)
+    + [Input Plugins](#input-plugins)
+      - [Input HTTP Plugins](#input-http-plugins)
+        * [Input HTTP Plugins Variables Binding](#input-http-plugins-variables-binding)
+      - [Input REST Plugins](#input-rest-plugins)
+        * [Input REST Plugins Variables Binding](#input-rest-plugins-variables-binding)
+    + [Output Plugins](#output-plugins)
+        * [Output Plugins Variables Binding](#output-plugins-variables-binding)
+  * [Changing and adding Plugins](#changing-and-adding-plugins)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## Introduction
 
 `Pigeon` itself defines a mechanism of HTTP message distribution.
