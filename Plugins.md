@@ -40,16 +40,29 @@ In short by default the following modules are available to be used in 'Pigeon Pl
 
 Additionally JARs deployed by the user in the `lib` directory are also available on the Classpath (e.g. MySQLConnector or any other user-selected JARs).
 
-> ❇ The `Pigeon` takes amazing care about logging - including the User-defined `Pigeon Plugins`!<br/>
+### Logging
+
+The `Pigeon` takes amazing care about logging - including the User-defined `Pigeon Plugins`!<br/>
 In practice the users writing or modifying `Pigeon Plugins` do not have to write any logging code - they just need to annotate their classes or methods with [@BlackBox](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX) annotation - and the logging code will be added automatically using the [Carburetor configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#carburetorjson).<br/>That's it - the logs will start to output according to [Bobbin configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#bobbinjson).
 
 ## Plugin Types
 
-There are 2 types of `Pigeon Plugins` supported:
-* Input Plugins
-* Output Plugins
+`Pigeon Plugins` are placed on a file system according to the [Pigeon Paths Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki##pigeon-configuration-paths) in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#applicationproperties):
 
-`Pigeon Plugins` are placed on a file system according to the [Pigeon Paths Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#plugins).
+```
+pigeonOutPluginsDir=./conf/plugins/output/
+pigeonInputPluginsRestDir=./conf/plugins/input/rest/
+pigeonInputPluginsHttpDir=./conf/plugins/input/http/
+```
+
+The relative directory structure of Plugins normally is the following:
+
+* `{Pigeon Home}`
+  * `plugins`
+    * `input`
+      * `http`
+      * `rest`
+    * `output`
 
 ### Input Plugins
 
@@ -63,11 +76,7 @@ Each input plugin becomes available as a `resource` (with a same name as Plugin 
 
 ### Input Plugin Types
 
-There are 2 types of `Input Plugins` supported:
-* Input HTTP Plugins
-* Input REST Plugins
-
-`Input Plugins` placed in the `Input Plugins` path become available as the resource on `Pigeon` URL Input plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
+`Input Plugins` are placed in the `Input Plugins` path become available as the resource on `Pigeon` URL Input plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
 ```
 <http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/<input plugin type>/<plugin name>
 ```
