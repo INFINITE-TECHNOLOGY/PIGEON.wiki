@@ -119,9 +119,9 @@ http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 
 | Variable name | Class   | Description |
 |---------------|---------|-------------|
-| httpServletRequest | javax.servlet.http.HttpServletRequest | Actual HttpServletRequest with the HTTP Request data such as Headers, URL |
-| httpServletResponse | javax.servlet.http.HttpServletResponse | A modifiable response that will be returned to the Client calling this `Input Plugin`.<br/>You can modify HTTP Response Headers and Body using this variable. |
-| inputMessageRepository | io.infinite.pigeon.springdatarest.repositories.InputMessageRepository | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
+| httpServletRequest | [HttpServletRequest](https://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/http/HttpServletRequest.html) | Actual HttpServletRequest with the HTTP Request data such as Headers, URL |
+| httpServletResponse | [HttpServletResponse](https://tomcat.apache.org/tomcat-5.5-doc/servletapi/javax/servlet/http/HttpServletResponse.html) | A modifiable response that will be returned to the Client calling this `Input Plugin`.<br/>You can modify HTTP Response Headers and Body using this variable. |
+| inputMessageRepository | [InputMessageRepository](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/repositories/InputMessageRepository.groovy) | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
 | requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String. |
 
 #### Input REST Plugins
