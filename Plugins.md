@@ -23,7 +23,7 @@ The goal is to enable rapid development and deployment of the changes - if you w
 
 Each `Pigeon Plugin` is nothing more than just a file with `.groovy` extension, containing a `Groovy` script or a `Java` code (compiled by Groovy Compiler).
 
-By the `SDK` we mean a number of JAR modules already available to be used in Plugin code, as well as Plugin Parameter Binding - the input data "variables" passed to the Plugin each time `Pigeon` runs it.
+By the `SDK` we mean a number of JAR modules already available to be used in Plugin code, as well as Plugin Variables Binding - the input data "variables" passed to the Plugin each time `Pigeon` runs it.
 
 ### Available modules
 
@@ -117,7 +117,7 @@ Use `Input HTTP Plugins` when you are exactly know the supported content types t
 For example:
 http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 
-##### Input HTTP Plugins Parameters Binding
+##### Input HTTP Plugins Variables Binding
 
 | Variable name | Class   | Description |
 |---------------|---------|-------------|
@@ -163,7 +163,7 @@ http://localhost:8089/pigeon/plugins/input/rest/SelfTest?format=yaml
 
 > ❇ Default format is `json`.
 
-##### Input REST Plugins Parameters Binding
+##### Input REST Plugins Variables Binding
 
 | Variable name | Class   | Description |
 |---------------|---------|-------------|
@@ -171,9 +171,51 @@ http://localhost:8089/pigeon/plugins/input/rest/SelfTest?format=yaml
 | inputMessageRepository | [InputMessageRepository](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/repositories/InputMessageRepository.groovy) | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
 | requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String. |
 
-> ❇ Input HTTP Plugin `applyPlugin()` function must return a `ResponseEntity<CustomResponse>` (ref. [ResponseEntity](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/ResponseEntity.html) and [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy)).
+> ❇ Input REST Plugin must return a `ResponseEntity<CustomResponse>` (ref. [ResponseEntity](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/ResponseEntity.html) and [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy)).
 
 ### Output Plugins
+
+`Output Plugins` are the primary functionality of `Pigeon`.
+
+They are used to create the actual HTTP Message that is being sent to external endpoints (URLs).
+
+In `Output Plugins` you have control over:
+* URL
+* HTTP Method
+* Request Headers
+* Request Body
+
+Each external URL ([Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object)) is assigned an `Output Plugin`, which will be called to create the HTTP Request:
+
+```json
+{
+  "name": "SELF_TEST_ECHO_HTTP",
+  "url": "http://localhost:8089/pigeon/plugins/input/rest/EchoTest?format=yaml",
+  "conversionModuleName": "PASSTHROUGH_POST.groovy",
+  "senderClassName": "io.infinite.pigeon.http.SenderDefaultHttp"
+}
+```
+
+This allows to send one [Input Message](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) to multiple URLs in different output formats.
+
+The `conversionModuleName` variable contains the `Output Plugin` name including the file extension.
+
+> ❗ It is `Output Plugins` the place where you will define the propriatory outgoing HTTP Message formats, which is specific to your business functionality or API.
+
+Refer to basic examples of `Output Plugins`:
+* [PASSTHROUGH_GET.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/output/PASSTHROUGH_GET.groovy)
+* [PASSTHROUGH_POST.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/output/PASSTHROUGH_POST.groovy)
+
+##### Output Plugins Variables Binding
+
+| Variable name | Class   | Description |
+|---------------|---------|-------------|
+| httpRequest | [HttpRequest](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/http/HttpRequest.groovy) | This is the primary variable using which you can construct actual outgoing HTTP Request that will be sent to external endpoint, including the HTTP Request data such as Headers, URL and Request Body |
+| outputQueue | [OutputQueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/conf/OutputQueue.groovy) | The [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration object, which contains the configuration to where the message should be sent and how (URL, extensions, httpProperties). Recommended to be used as read-only variable.|
+| inputMessage | [InputMessage](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/entities/InputMessage.groovy) | The original source [Input Message](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) that triggerred sending process and applying this `Output Plugin`. Recommended to be used as read-only variable.|
+| outputMessage | [OutputMessage](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/entities/OutputMessage.groovy) | This variable contains [Output Message](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#output-messages) data such as `attemptsCount` which can affect the body of `httpRequest`. Recommended to be used as read-only variable.|
+
+> ❇ `Output Plugins` are void; they do not return any object. Rather than that, they alter the input `httpRequest` variable.
 
 ## Changing and adding Plugins
 
