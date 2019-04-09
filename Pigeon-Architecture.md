@@ -6,6 +6,8 @@
 
 ### Output Messages
 
+### HTTP Logs
+
 ## Threads
 
 ### Input Threads
@@ -14,7 +16,7 @@
 
 ### Sender Threads
 
-### Sender Classes
+#### Sender Classes
 
 ## Concepts
 
