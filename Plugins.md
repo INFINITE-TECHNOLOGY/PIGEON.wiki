@@ -219,4 +219,8 @@ Refer to basic examples of `Output Plugins`:
 
 ## Changing and adding Plugins
 
-Restart
+If you copy or change the Plugin files, the changes (or new plugins) will automatically reflect in the Pigeon configuration.
+
+No restart is required.
+
+However if you change `Pigeon.json` - it is needed to restart Pigeon.
