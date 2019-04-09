@@ -76,6 +76,10 @@ Please refer to [Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plu
 
 This is achieved via direct insert into Pigeon DB - `messages` table.
 
+### Duplicates prevention
+
+`Pigeon` prevents same message to be sent more than 1 time - even if it is enqueued multiple times by mistake from external system/user.
+
 ### Performance
 
 `Pigeon` can be explicitly configured to use a pre-defined number of sender threads - for optimizing the performance and preventing overloading the external recipient server in case of large number of messages - in case of Bulk Upload.
