@@ -1,5 +1,7 @@
 # Pigeon REST API
 
+>❗ Users can easily extend `Pigeon REST API` using [Pigeon Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins).
+
 ## `enqueue`
 
 | Key | Value |
