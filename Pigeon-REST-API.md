@@ -24,8 +24,8 @@
 
 | Key | Value |
 |---------------|---------|
-| Purpose | Find [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) by [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name and [Input Message Status](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) |
-| URL examples |http://localhost:8089/pigeon/inputMessages/search/findByInputQueueNameAndStatus{?inputQueueName,messageStatusList}|
+| Purpose | Find [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) by [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name and [Input Message Status List](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatusSets.groovy) |
+| URL examples |http://localhost:8089/pigeon/inputMessages/search/findByInputQueueNameAndStatus{?inputQueueName,messageStatusList}<br/>http://localhost:8089/pigeon/inputMessages/search/findByInputQueueNameAndStatus?inputQueueName=SELF_TEST_FINANCIAL&messageStatusList=NEW,split,new|
 | Allowed HTTP Methods | GET |
 | Allowed Content-types | JSON |
 
