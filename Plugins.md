@@ -47,7 +47,7 @@ In practice the users writing or modifying `Pigeon Plugins` do not have to write
 
 ## Plugin Types
 
-`Pigeon Plugins` are placed on a file system according to the [Pigeon Paths Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki##pigeon-configuration-paths) in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#applicationproperties):
+`Pigeon Plugins` are placed on a file system according to the [Pigeon Paths Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#pigeon-configuration-paths) in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#applicationproperties):
 
 ```
 pigeonOutPluginsDir=./conf/plugins/output/
@@ -66,32 +66,38 @@ The relative directory structure of Plugins normally is the following:
 
 ### Input Plugins
 
-`Input Plugins` are used to extend the `Pigeon` functionality as of a Web Application.
+`Input Plugins` are used to extend the `Pigeon` functionality as a _Web Application_.
 
 The typical examples of such expansion are:
 * Self Test plugins
 * Mock Service plugins
 
-Each input plugin becomes available as a `resource` (with a same name as Plugin except for the file extension) on the `Pigeon` URL context path.
+Each input plugin becomes available as a URL `resource` (with a same name as Plugin except for the file extension) on the `Pigeon` URL context path:
 
-### Input Plugin Types
+```
+<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/<input plugin type>/<plugin name excluding file extension>
+```
 
-`Input Plugins` are placed in the `Input Plugins` path become available as the resource on `Pigeon` URL Input plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
-```
-<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/<input plugin type>/<plugin name>
-```
+The `resource` name in the end of URL corresponds to `Plugin Name` - and to its file name on the disk (however file name has `.groovy` extension which is removed from the `resource` name.
 
 #### Input HTTP Plugins
 
-Plugins placed in the `Input HTTP Plugins` path become available as the resource on `Pigeon` URL HTTP plugins context path, as configured in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#web-application-settings):
+`Input HTTP Plugins` are a generic form of `Input Plugin` and allow full manual control within the plugin over both HTTP Request and Response, including content type and response body.
+
+However `Input HTTP Plugins` lack automatic content type negotiation feature of [Input REST Plugins](#input-rest-plugins).
+
+Use `Input HTTP Plugins` when you are exactly know the supported content types that are going to be used as well the expected response body format, for example SMS Gateway "HTTP API" mocking or forwarding:
+* [FORWARD_SMSGLOBAL_HTTP.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/input/http/FORWARD_SMSGLOBAL_HTTP.groovy)
+* [MOCK_SMSGLOBAL_HTTP.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/plugins/input/http/MOCK_SMSGLOBAL_HTTP.groovy)
+
+`Input HTTP Plugins` become available as URL resources on the below path:
+
 ```
-<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/rest/<plugin name>
+<http(s)>://<pigeon ip>:<pigeon port>/<pigeon context path>/plugins/input/rest/<plugin name excluding file extension>
 ```
 
 For example:
 http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
-
-The `resource` name in the end of URL corresponds to `Plugin Name` - and to its file name on the disk (however file name has `.groovy` extension which is removed from the `resource` name.
 
 #### Input REST Plugins
 
