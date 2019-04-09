@@ -16,7 +16,8 @@ This is left to the end-users - to implement their own propitiatory formats usin
 
 Furthermore - `Pigeon` behavior as a Web Application can also be extended using Plugins.
 
-> ❇ You don't need IDE or any other special tools to develop or modify `Pigeon Plugins`. Even standard `notepad.exe` is enough. Once saved - the changes apply automatically - you don't even have to restart Pigeon.
+> ❇ You don't need IDE or any other special tools to develop or modify `Pigeon Plugins`. Even standard `notepad.exe` is enough. Once saved - the changes apply automatically - you don't even have to restart Pigeon.<br/>
+The goal is to enable rapid development and deployment of the changes - if you want you can change Plugin code directly on Production system - and the changes will reflect immediately.<br/>_There are such situations... The `Pigeon` takes it with an understanding._
 
 ## Pigeon Plugins SDK
 
