@@ -126,7 +126,7 @@ http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 | inputMessageRepository | [InputMessageRepository](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/repositories/InputMessageRepository.groovy) | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
 | requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String.<br/>Note: `""` - empty String for `GET` HTTP Requests. |
 
-> ❇ Input HTTP Plugin `applyPlugin()` function must return a String containing raw Response Body.
+> ❇ Input HTTP Plugin must return a String containing raw Response Body.
 
 #### Input REST Plugins
 
@@ -134,7 +134,7 @@ http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
 
 This allows such features as automatic `content type negotiation` and Response Body serialization.
 
-However the control over the Response is more limited (comparing to `Input HTTP Plugins`): the response must object correpond to [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy) class (which is just an enclosure of any other custom reponse Object without class constraints).
+However the control over the Response is more limited (comparing to `Input HTTP Plugins`): the response must object correspond to [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy) class (which is just an enclosure of any other custom response Object without class constraints).
 
 Furthermore - the `HttpServletResponse` is not available in the `Input REST Plugin` variable binding.
 
@@ -171,7 +171,7 @@ http://localhost:8089/pigeon/plugins/input/rest/SelfTest?format=yaml
 | inputMessageRepository | [InputMessageRepository](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/repositories/InputMessageRepository.groovy) | Using this variable you can save and query `Pigeon` [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) |
 | requestBody | String | Use this variable to reliably access the complete HTTP Request Body as a String. |
 
-> ❇ Input HTTP Plugin `applyPlugin()` function must return a [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy) object which is automatically serialized and returned in REST HTTP Response to the Client.
+> ❇ Input HTTP Plugin `applyPlugin()` function must return a `ResponseEntity<CustomResponse>` (ref. [ResponseEntity](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/http/ResponseEntity.html) and [CustomResponse](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/controllers/CustomResponse.groovy).
 
 ### Output Plugins
 
