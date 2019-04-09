@@ -25,8 +25,6 @@ Each `Pigeon Plugin` is nothing more than just a file with `.groovy` extension, 
 
 By the `SDK` we mean a number of JAR modules already available to be used in Plugin code, as well as Plugin Parameter Binding - the input data "arguments" passed to the Plugin each time `Pigeon` runs it.
 
-The data binding is specific to individual `Plugin Types` and details can be found in the below sections.
-
 Please refer to `Pigeon` Gradle Build Scan for convenient view on the list of available classpath modules (JARs):
 
 > ❇ [Pigeon Build Scan dependency list](https://scans.gradle.com/s/x327lddp5um4w/dependencies?toggled=W1swXSxbMCwxXSxbMCwxLFswXV0sWzAsMSxbMCw3M11dLFswLDEsWzAsNzMsNzRdXSxbMCwxLFswLDczLDc0LDk4XV1d)
@@ -39,6 +37,20 @@ In short by default the following modules are available to be used in 'Pigeon Pl
 * [Bobbin](https://github.com/INFINITE-TECHNOLOGY/BOBBIN) - SLF4J logger
 
 Additionally JARs deployed by the user in the `lib` directory are also available on the Classpath (e.g. MySQLConnector or any other user-selected JARs).
+
+### Runtime data (arguments) plugin binding
+
+`Pigeon` passes several objects serving as arguments to the `plugin` upon its execution.
+
+Generally the binding objects are accessed as follows:
+
+```groovy
+Object pluginArgument = binding.getVariable("pluginArgumentName")
+```
+
+> ❇ `binding` is pre-defined Groovy script global variable.
+
+The available data binding arguments are specific to individual `Plugin Types` and details can be found in the below sections.
 
 ### Logging
 
@@ -66,7 +78,9 @@ The relative directory structure of Plugins normally is the following:
 
 ### Input Plugins
 
-`Input Plugins` are used to extend the `Pigeon` functionality as a _Web Application_.
+`Input Plugins` are used to extend the `Pigeon` functionality as a _Web Application_, i.e. acting as a _Server_.
+
+As the primary use case of `Pigeon` is acting as a _Client_ connecting to external endpoints - it is a safe assumption to say that `Input Plugins` server mainly the the supplementary internal role, not being critical for the `Pigeon` mission on Production.
 
 The typical examples of such expansion are:
 * Self Test plugins
@@ -98,6 +112,15 @@ Use `Input HTTP Plugins` when you are exactly know the supported content types t
 
 For example:
 http://localhost:8089/pigeon/plugins/input/http/MOCK_SMSGLOBAL_HTTP
+
+##### Input HTTP Plugins Parameters Binding
+
+The following 
+
+httpServletRequest
+httpServletResponse
+inputMessageRepository
+requestBody
 
 #### Input REST Plugins
 
