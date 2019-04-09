@@ -16,6 +16,8 @@ This is left to the end-users - to implement their own propitiatory formats usin
 
 Furthermore - `Pigeon` behavior as a Web Application can also be extended using Plugins.
 
+> ❇ You don't need IDE or any other special tools to develop or modify `Pigeon Plugins`. Even standard `notepad.exe` is enough. Once saved - the changes apply automatically - you don't even have to restart Pigeon.
+
 ## Pigeon Plugins SDK
 
 Each `Pigeon Plugin` is nothing more than just a file with `.groovy` extension, containing a `Groovy` script or a `Java` code (interpreted by Groovy compiler).
