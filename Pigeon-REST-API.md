@@ -1,6 +1,6 @@
 # Pigeon REST API
 
->❗ Users can easily extend `Pigeon REST API` using [Pigeon Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins).<br/>
+>❗ Users can easily extend `Pigeon REST API` using [Pigeon Input Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#input-plugins).<br/>
 This page describes only pre-defined standard `Pigeon REST API` resources.
 
 ## `enqueue`
