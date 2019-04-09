@@ -25,6 +25,8 @@ Each `Pigeon Plugin` is nothing more than just a file with `.groovy` extension, 
 
 By the `SDK` we mean a number of JAR modules already available to be used in Plugin code, as well as Plugin Parameter Binding - the input data "arguments" passed to the Plugin each time `Pigeon` runs it.
 
+### Available modules
+
 Please refer to `Pigeon` Gradle Build Scan for convenient view on the list of available classpath modules (JARs):
 
 > ❇ [Pigeon Build Scan dependency list](https://scans.gradle.com/s/x327lddp5um4w/dependencies?toggled=W1swXSxbMCwxXSxbMCwxLFswXV0sWzAsMSxbMCw3M11dLFswLDEsWzAsNzMsNzRdXSxbMCwxLFswLDczLDc0LDk4XV1d)
