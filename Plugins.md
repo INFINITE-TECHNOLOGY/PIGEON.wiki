@@ -154,6 +154,8 @@ To specify desired response content type, pass the `format` URL Query String par
 * json
 * yaml
 
+> ❇ [CustomResponse](io.infinite.pigeon.springdatarest.controllers.CustomResponse) is automatically serialized using specified format, you don't have to worry about that in the REST Plugin code.
+
 For example:
 http://localhost:8089/pigeon/plugins/input/rest/SelfTest?format=yaml
 
