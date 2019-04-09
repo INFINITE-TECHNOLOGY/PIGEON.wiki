@@ -6,6 +6,19 @@ For general information about `Pigeon` application please refer to [Pigeon main 
 
 > ❗ Refer to a self-explanatory [sample Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON_PLUGINS/blob/master/src/conf/Pigeon.json) for a quick pick-up.
 
+## Contents
+
+- [Pigeon.json](#pigeonjson)
+  * [Contents](#contents)
+  * [Introduction](#introduction)
+  * [Structure](#structure)
+    + [`Configuration` object](#-configuration--object)
+    + [`InputQueue` object](#-inputqueue--object)
+    + [`OutputQueue` object](#-outputqueue--object)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 ## Introduction
 
 `Pigeon.json` is a primary configuration file for `Pigeon`.
