@@ -20,7 +20,7 @@ Furthermore - `Pigeon` behavior as a Web Application can also be extended using 
 
 ## Pigeon Plugins SDK
 
-Each `Pigeon Plugin` is nothing more than just a file with `.groovy` extension, containing a `Groovy` script or a `Java` code (interpreted by Groovy compiler).
+Each `Pigeon Plugin` is nothing more than just a file with `.groovy` extension, containing a `Groovy` script or a `Java` code (handled by Groovy Compiler).
 
 By the SDK we mean a number of dependencies (JAR libraries) available to be used in Plugin code, as well as Plugin Parameter Binding - the "arguments" passed to the Plugin each time `Pigeon` runs it.
 
