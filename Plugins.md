@@ -28,10 +28,19 @@ The data binding is specific to individual `Plugin Types` and details can be fou
 
 Please refer to `Pigeon` Gradle Build Scan for convenient view on the list of available classpath modules (JARs):
 
-[Pigeon Build Scan dependency list](https://scans.gradle.com/s/x327lddp5um4w/dependencies?toggled=W1swXSxbMCwxXSxbMCwxLFswXV0sWzAsMSxbMCw3M11dLFswLDEsWzAsNzMsNzRdXSxbMCwxLFswLDczLDc0LDk4XV1d)
+> ❇ [Pigeon Build Scan dependency list](https://scans.gradle.com/s/x327lddp5um4w/dependencies?toggled=W1swXSxbMCwxXSxbMCwxLFswXV0sWzAsMSxbMCw3M11dLFswLDEsWzAsNzMsNzRdXSxbMCwxLFswLDczLDc0LDk4XV1d)
 
+In short by default the following modules are available to be used in 'Pigeon Plugins' code:
+* Groovy
+* Spring Boot
+* Jackson Databind (JSON and YAML - via SnakeYaml)
+* [BlackBox](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX) - logging code automation
+* [Bobbin](https://github.com/INFINITE-TECHNOLOGY/BOBBIN) - SLF4J logger
 
-Additionally JARs deployed by the user in the `lib` directory are also available on the Classpath (e.g. MySQLConnector).
+Additionally JARs deployed by the user in the `lib` directory are also available on the Classpath (e.g. MySQLConnector or any other user-selected JARs).
+
+> ❇ The `Pigeon` takes amazing care about logging - including the User-defined `Pigeon Plugins`!<br/>
+In practice the users writing or modifying `Pigeon Plugins` do not have to write any logging code - they just need to annotate their classes or methods with [@BlackBox](https://github.com/INFINITE-TECHNOLOGY/BLACKBOX) annotation - and the logging code will be added automatically using the [Carburetor configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#carburetorjson).<br/>That's it - the logs will start to output according to [Bobbin configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#bobbinjson).
 
 ## Plugin Types
 
