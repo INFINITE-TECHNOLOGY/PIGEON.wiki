@@ -16,6 +16,8 @@ Each `Input` queue can have multiple destinations (URLs) - `Output` queues.
 
 Each external server URL is represented by `Output` queue.
 
+> ❗ It is needed to restart Pigeon to apply any changes in `Pigeon.json`.
+
 ## Structure
 
 `Pigeon.json` is deserialized using [jackson](https://github.com/FasterXML/jackson).
