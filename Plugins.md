@@ -42,7 +42,7 @@ Additionally JARs deployed by the user in the `lib` directory are also available
 
 `Pigeon` passes several objects serving as arguments to the `plugin` upon its execution.
 
-Generally the binding objects are accessed as follows:
+Generally the binding objects are accessed as follows from within the `plugin` code:
 
 ```groovy
 Object pluginArgument = binding.getVariable("pluginArgumentName")
