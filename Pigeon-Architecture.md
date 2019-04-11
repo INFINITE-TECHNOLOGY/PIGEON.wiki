@@ -6,6 +6,8 @@
 
 ## Pigeon Architecture Diagram
 
+[Enlarge Image](https://i-t.io/Pigeon/documentation/images/PigeonArchitecture.png)
+
 ![PigeonArchitecture.png](https://i-t.io/Pigeon/documentation/images/PigeonArchitecture.png)
 
 ## Entities
