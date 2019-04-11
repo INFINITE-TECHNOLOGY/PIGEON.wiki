@@ -48,9 +48,16 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | externalId | `externalId` as provided by external system during [enqueue](#enqueue). |
 | sourceName | `sourceName` as provided by external system during [enqueue](#enqueue). |
 
-### `findDuplicates`
 
 ### `findByMessageStatusList`
+
+| Key | Value |
+|---------------|---------|
+| Purpose | Useful to check if there are[Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) in [statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) (e.g. `error` or `no_connection`).|
+| URL examples |http://localhost:8089/pigeon/inputMessages/search/findByMessageStatusList{?messageStatusList}|
+| Allowed HTTP Methods | GET |
+| Allowed Content-types | JSON |
+| messageStatusList | Comma-separated list of Input Message [Statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) |
 
 ## `outputMessages`
 
