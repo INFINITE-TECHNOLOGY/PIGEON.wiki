@@ -3,7 +3,23 @@
 >❗ Users can easily extend `Pigeon REST API` by adding new services using [Pigeon Input Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#input-plugins).<br/>
 This page describes only pre-defined standard `Pigeon REST API` resources.
 
-## `enqueue`
+- [Pigeon REST API](#pigeon-rest-api)
+  * [enqueue](#enqueue)
+  * [inputMessages](#inputmessages)
+    + [findByInputQueueNameAndStatus](#findbyinputqueuenameandstatus)
+    + [findByExternalIdAndSourceName](#findbyexternalidandsourcename)
+    + [findByMessageStatusList](#findbymessagestatuslist)
+  * [outputMessages](#outputmessages)
+    + [findByMessageStatusList](#findbymessagestatuslist-1)
+    + [searchByInputExternalIdAndSourceName](#searchbyinputexternalidandsourcename)
+  * [httpLogs](#httplogs)
+    + [findByExternalIdAndSourceName](#findbyexternalidandsourcename-1)
+  * [readableHttpLogs](#readablehttplogs)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+## enqueue
 
 >❇ This is the primary use case for `Pigeon` - use it to enqueue a message for sending.
 
@@ -19,7 +35,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | externalId | ID of the message within external system. <br/>Used in duplicate checking - `externalId` should be unique within same `sourceName`. |
 | format | Response format (YAML or JSON) |
 
-## `inputMessages`
+## inputMessages
 
 | Key | Value |
 |---------------|---------|
@@ -28,7 +44,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Allowed HTTP Methods | GET,OPTIONS,HEAD,POST |
 | Allowed Content-types | JSON |
 
-### `findByInputQueueNameAndStatus`
+### findByInputQueueNameAndStatus
 
 | Key | Value |
 |---------------|---------|
@@ -39,7 +55,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | inputQueueName | [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name as provided by external system during [enqueue](#enqueue). |
 | messageStatusList | Comma-separated list of Input Message [Statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) |
 
-### `findByExternalIdAndSourceName`
+### findByExternalIdAndSourceName
 
 | Key | Value |
 |---------------|---------|
@@ -51,7 +67,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 
 
-### `findByMessageStatusList`
+### findByMessageStatusList
 
 | Key | Value |
 |---------------|---------|
@@ -61,7 +77,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Allowed Content-types | JSON |
 | messageStatusList | Comma-separated list of Input Message [Statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) |
 
-## `outputMessages`
+## outputMessages
 
 | Key | Value |
 |---------------|---------|
@@ -70,7 +86,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Allowed HTTP Methods | GET,OPTIONS,HEAD,POST |
 | Allowed Content-types | JSON |
 
-### `findByMessageStatusList`
+### findByMessageStatusList
 
 | Key | Value |
 |---------------|---------|
@@ -80,7 +96,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Allowed Content-types | JSON |
 | messageStatusList | Comma-separated list of Output Message [Statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) |
 
-### `searchByInputExternalIdAndSourceName`
+### searchByInputExternalIdAndSourceName
 
 | Key | Value |
 |---------------|---------|
@@ -91,7 +107,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | externalId | `externalId` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 | sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 
-## `httpLogs`
+## httpLogs
 
 >❇ Spring Data REST repositories support only JSON content-type, which results in escaping of special characters in the request and response body.
 <br/>Therefore it is recommended to use specially designed [readableHttpLogs](#readablehttplogs) REST API which supports YAML format for raw message body output.
@@ -103,7 +119,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Allowed HTTP Methods | GET,OPTIONS,HEAD,POST |
 | Allowed Content-types | JSON |
 
-### `findByExternalIdAndSourceName`
+### findByExternalIdAndSourceName
 
 | Key | Value |
 |---------------|---------|
@@ -114,7 +130,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | externalId | `externalId` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 | sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 
-## `readableHttpLogs`
+## readableHttpLogs
 
 >❇ It is recommended to use YAML content-type with this API for improved readability.
 
