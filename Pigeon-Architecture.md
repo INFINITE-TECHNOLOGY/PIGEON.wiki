@@ -1,5 +1,9 @@
 # Pigeon Architecture
 
+## General Architecture Diagram
+
+![GeneralArchitecture.png](https://i-t.io/Pigeon/documentation/images/GeneralArchitecture.png)
+
 ## Entities
 
 ### Input Messages
