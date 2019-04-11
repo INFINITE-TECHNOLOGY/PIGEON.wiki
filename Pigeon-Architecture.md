@@ -1,7 +1,7 @@
 # Pigeon Architecture
 
 >❗ This page describes technical details of Pigeon.<br/>
-Please refer to[Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) Wiki page for details on how to configure Pigeon.
+Please refer to [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) Wiki page for details on how to configure Pigeon.
 
 ## Infrastructure Architecture Diagram
 
