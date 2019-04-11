@@ -15,7 +15,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | sourceName | External system identifier, e.g. "QA Gateway". <br/>Used for duplicates check - `externalId` must be unique within same `sourceName`. |
 | inputQueueName | Target [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name to where the message is being enqueued. |
 | externalId | ID of the message within external system. <br/>Used in duplicate checking - `externalId` should be unique within same `sourceName`. |
-
+| format | Response format (YAML or JSON) |
 
 ## `inputMessages`
 
@@ -91,6 +91,37 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 
 ## `httpLogs`
 
+>❗ Spring Data REST repositories support only JSON content-type, which results in escaping of special characters in the request and response body.
+<br/>Therefore it is recommended to use specially designed [readableHttpLogs](#readablehttplogs) REST API which supports YAML format for raw message body output.
+
+| Key | Value |
+|---------------|---------|
+| Purpose | [HTTP Logs](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#http-logs) HATEOAS HAL Spring Data Rest Repository (allowing to create, delete, and view `HTTP Logs`) |
+| URL examples |http://localhost:8089/pigeon/httpLogs{?page,size,sort}<br/>http://localhost:8089/pigeon/httpLogs/1<br/>http://localhost:8089/pigeon/httpLogs|
+| Allowed HTTP Methods | GET,OPTIONS,HEAD,POST |
+| Allowed Content-types | JSON |
+
 ### `findByExternalIdAndSourceName`
 
+| Key | Value |
+|---------------|---------|
+| Purpose | Useful to review all [HTTP Logs](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#http-logs) resulted in sending of `Output Message` to external URLs (filtering by initial `InputMessage` fields: `sourceName` and `externalId`. |
+| URL examples |http://localhost:8089/pigeon/httpLogs/search/findByExternalIdAndSourceName{?externalId,sourceName}|
+| Allowed HTTP Methods | GET |
+| Allowed Content-types | JSON |
+| externalId | `externalId` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
+| sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
+
 ## `readableHttpLogs`
+
+>❗ It is recommended to use YAML content-type with this API for improved readability.
+
+| Key | Value |
+|---------------|---------|
+| Purpose | Displays human-readable (unescaped) [HTTP Logs](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#http-logs). |
+| URL Example | http://localhost:8089/pigeon/readableHttpLogs?format=yaml&sourceName=SELF_TEST_PLUGIN&externalId=1553093916225 |
+| Allowed HTTP Methods | GET |
+| Allowed Content-types | JSON, YAML |
+| externalId | `externalId` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
+| sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
+| format | `YAML` or `JSON` |
