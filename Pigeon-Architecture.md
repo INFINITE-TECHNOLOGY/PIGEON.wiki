@@ -17,7 +17,11 @@ Please refer to [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki
 
 ### Input Messages
 
-Enqueued initial raw external messages.
+`Input Message` entity  reflects external messages enqueued into [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object).
+
+It holds raw data such as initial message text.
+
+The underlying DB table reflects the [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) itself (combined by names).
 
 | Field | Description |
 |---------------|---------|
@@ -25,14 +29,35 @@ Enqueued initial raw external messages.
 | externalId | External ID explicitly provided by external system during [enqueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue). |
 | sourceName | External system identifier, e.g. "QA Gateway". |
 | payload | Free-form text format (XML, JSON, YAML, text or any other) - to be interpreted/parsed (if needed) by the [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) and served as source of data to construct outgoing HTTP Message within the plugin. |
-| inputQueueName | Target [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name to where the message is being enqueued. |
-| status | [Input Message Status](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy):<br/>`new` - Ready to be polled by corresponding [Input Thread](#input-threads)<br/>`split` - final status of `Input Message` - processed by corresponding [Input Thread](#input-threads).</br>|
+| inputQueueName | Target [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name to where the message is being enqueued.<br/> This identifies the distribution group of the message. |
+| status | [Input Message Status](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy):<br/>`new`<br/>`split`|
 | insertTime | Auto-generated date when message has been [enqueued](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) |
 | outputMessages | Array of [Output Messages](#output-messages) inserted by [Input Thread](#input-threads) during [splitting](#splitting) |
 
 #### Input Message Statuses
 
+* `new` - Ready to be polled by corresponding [Input Thread](#input-threads)
+* `split` - final status of `Input Message` - processed by corresponding [Input Thread](#input-threads)
+
 ### Output Messages
+
+`Output Message` entity  reflects [Input Messages](#input-messages) split into [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) to be prepared for sending.
+
+It holds [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object)-specific data, such as configured URL and attempts count.
+
+>❗ One `Output Message` can have multiple sending attempts reflected as [HTTP Logs](#http-logs) - just the attempt counter is increased; no new records are inserted into `Output Messages` table for subsequent attempts.
+
+The underlying DB table reflects the [Output Queues](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) itself (combined by names).
+
+| Field | Description |
+|---------------|---------|
+| id | Auto-generated internal ID |
+| inputMessage | A link to the initial originating [Input Message](#input-messages) |
+| outputQueueName | Target [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) name to where the message is being enqueued.<br/> This identifies the sending process and details to specific recipient. |
+| url | URL as per configuration of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object). <br/>[Output Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) can override this value. |
+| attemptsCount | How many attempts (both successful and unsuccessful) has been done to send this message. |
+
+
 
 #### Output Message Statuses
 
