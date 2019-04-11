@@ -1,8 +1,12 @@
 # Pigeon Architecture
 
-## General Architecture Diagram
+## Infrastructure Architecture Diagram
 
 ![GeneralArchitecture.png](https://i-t.io/Pigeon/documentation/images/GeneralArchitecture.png)
+
+## Pigeon Architecture Diagram
+
+![PigeonArchitecture.png](https://i-t.io/Pigeon/documentation/images/PigeonArchitecture.png)
 
 ## Entities
 
