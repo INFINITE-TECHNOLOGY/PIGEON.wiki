@@ -1,6 +1,6 @@
 # Pigeon REST API
 
->❗ Users can easily extend `Pigeon REST API` using [Pigeon Input Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#input-plugins).<br/>
+>❗ Users can easily extend `Pigeon REST API` by adding new services using [Pigeon Input Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#input-plugins).<br/>
 This page describes only pre-defined standard `Pigeon REST API` resources.
 
 ## `enqueue`
@@ -21,7 +21,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 
 | Key | Value |
 |---------------|---------|
-| Purpose | [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) HATEOAS HAL Spring Data Rest Repository |
+| Purpose | [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) HATEOAS HAL Spring Data Rest Repository (allowing to create, delete, and view `Input Messages`) |
 | URL examples |http://localhost:8089/pigeon/inputMessages{?page,size,sort}<br/>http://localhost:8089/pigeon/inputMessages/1<br/>http://localhost:8089/pigeon/inputMessages|
 | Allowed HTTP Methods | GET,OPTIONS,HEAD,POST |
 | Allowed Content-types | JSON |
@@ -41,19 +41,19 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 
 | Key | Value |
 |---------------|---------|
-| Purpose | Useful to check individual [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) from a specific external `sourceName`. |
+| Purpose | Useful to check individual [Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) from a specific external `sourceName` with a known `externalId`. |
 | URL examples |http://localhost:8089/pigeon/inputMessages/search/findByExternalIdAndSourceName{?externalId,sourceName}|
 | Allowed HTTP Methods | GET |
 | Allowed Content-types | JSON |
-| externalId | `externalId` as provided by external system during [enqueue](#enqueue). |
-| sourceName | `sourceName` as provided by external system during [enqueue](#enqueue). |
+| externalId | `externalId` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
+| sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 
 
 ### `findByMessageStatusList`
 
 | Key | Value |
 |---------------|---------|
-| Purpose | Useful to check if there are[Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) in [statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) (e.g. `error` or `no_connection`).|
+| Purpose | Useful to check if there are[Input Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) in [statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) (e.g. `new` or `split`).|
 | URL examples |http://localhost:8089/pigeon/inputMessages/search/findByMessageStatusList{?messageStatusList}|
 | Allowed HTTP Methods | GET |
 | Allowed Content-types | JSON |
@@ -61,13 +61,33 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 
 ## `outputMessages`
 
-### `getMaxId`
-
-### `masterQueryRetry`
+| Key | Value |
+|---------------|---------|
+| Purpose | [Output Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#output-messages) HATEOAS HAL Spring Data Rest Repository (allowing to create, delete, and view `Output Messages`) |
+| URL examples |http://localhost:8089/pigeon/outputMessages{?page,size,sort}<br/>http://localhost:8089/pigeon/outputMessages/1<br/>http://localhost:8089/pigeon/outputMessages|
+| Allowed HTTP Methods | GET,OPTIONS,HEAD,POST |
+| Allowed Content-types | JSON |
 
 ### `findByMessageStatusList`
 
+| Key | Value |
+|---------------|---------|
+| Purpose | Useful to check if there are[Output Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#output-messages) in [statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) (e.g. `error` or `no_connection`).|
+| URL examples |http://localhost:8089/pigeon/outputMessages/search/findByMessageStatusList{?messageStatusList}|
+| Allowed HTTP Methods | GET |
+| Allowed Content-types | JSON |
+| messageStatusList | Comma-separated list of Output Message [Statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy) |
+
 ### `searchByInputExternalIdAndSourceName`
+
+| Key | Value |
+|---------------|---------|
+| Purpose | Useful to check what [Output Messages](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) have been produced after [splitting](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#splitting) an `Input Message` from a specific external `sourceName` with a known `externalId`. |
+| URL examples |http://localhost:8089/pigeon/outputMessages/search/searchByInputExternalIdAndSourceName{?externalId,sourceName}|
+| Allowed HTTP Methods | GET |
+| Allowed Content-types | JSON |
+| externalId | `externalId` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
+| sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 
 ## `httpLogs`
 
