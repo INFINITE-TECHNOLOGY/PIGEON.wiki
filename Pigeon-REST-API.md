@@ -5,6 +5,8 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 
 ## `enqueue`
 
+>❇ This is the primary use case for `Pigeon` - use it to enqueue a message for sending.
+
 | Key | Value |
 |---------------|---------|
 | Purpose | Inserts (saves) a new [Input Message](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) entity - enqueues an original message for splitting and subsequent distribution to external URLs |
@@ -91,7 +93,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 
 ## `httpLogs`
 
->❗ Spring Data REST repositories support only JSON content-type, which results in escaping of special characters in the request and response body.
+>❇ Spring Data REST repositories support only JSON content-type, which results in escaping of special characters in the request and response body.
 <br/>Therefore it is recommended to use specially designed [readableHttpLogs](#readablehttplogs) REST API which supports YAML format for raw message body output.
 
 | Key | Value |
@@ -114,7 +116,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 
 ## `readableHttpLogs`
 
->❗ It is recommended to use YAML content-type with this API for improved readability.
+>❇ It is recommended to use YAML content-type with this API for improved readability.
 
 | Key | Value |
 |---------------|---------|
