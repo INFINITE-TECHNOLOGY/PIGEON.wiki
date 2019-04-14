@@ -151,7 +151,16 @@ Each N milliseconds as per `pollPeriodMilliseconds` parameter of the [Input Queu
 
 ### Output Threads
 
+Each [Input Thread](#input-thread) starts 1 [Normal Output Thread](#normal-output-thread) and optionally 1 [Retry Output Thread](#retry-output-threads) (if `maxRetryCount` parameter is `>0` in correponding [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)).
+
+Therefore each `Output Thread` corresponds (1 (or 2 in case when [retries](#retries) are enabled) to 1) to a specific [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) within an [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object).
+
+Regardless of whether [retries](#retries) are enabled or not, upon startup the `Output Thread` starts a [Round Robin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/c421028e74e82e2b15a17f0bbd61117e9071d6dc/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/RoundRobin.groovy) `N` number of [Sender Threads](#sender-threads), 
+where `N` corresponds to `normalThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
+
 #### Normal Output Threads
+
+
 
 #### Retry Output Threads
 
