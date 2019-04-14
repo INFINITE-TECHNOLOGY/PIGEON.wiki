@@ -101,19 +101,19 @@ It holds exhaustive data describing HTTP request and response, including bodies,
 |---------------|---------|
 | id | Auto-generated internal ID |
 | requestDate | Date/time when request was sent to external URL. |
-| requestHeaders
-| requestBody
-| method
-| url
-| requestStatus
-| requestExceptionString
-| responseDate
-| responseHeaders
-| responseBody
-| responseStatus
-| insertDate
-| outputMessage
-| senderThreadName
+| requestHeaders | HTTP headers as set by [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins). Does **not** include HTTP Headers inserted by HTTP framework (e.g. `java.net`, `javax.net`, `AWS`) - e.g. `Authorization` header for `Basic auth`. |
+| requestBody | Final actual HTTP Request content (body) - as set by [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) |
+| method | HTTP method as set by [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) |
+| url | Final actual URL as set by [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins)|
+| requestStatus | An HTTP communication-related subset of [Output Message Statuses](#output-message-statuses): `delivered`<br/>`failed_response`<br/>`no_connection`<br/>This status is propagated to parent [Output Message](#output-messages) |
+| requestExceptionString | Connection-specific exception stacktrace (in case of statuses `no_connection` and certain `failed_response` cases - e.g. AWS) |
+| responseDate | Date/time when response was received. Useful for troubleshooting of network latency/performance. |
+| responseHeaders | All received response headers. |
+| responseBody | Full received response content body. |
+| responseStatus | HTTP Response Code (e.g. `200`, etc) |
+| insertDate | Date/time when this record was inserted |
+| outputMessage | Link to parent originating {Output Message](#output-messages) |
+| senderThreadName | Actual [Sender Thread](#sender-threads) name which was used to send this HTTP request. |
 
 ## Threads
 
