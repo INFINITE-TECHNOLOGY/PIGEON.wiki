@@ -65,6 +65,12 @@ The underlying DB table reflects the [Output Queues](https://github.com/INFINITE
 * `new` - `Output Message` enqueued into the `Output Queue` by [Input Thread](#input-threads) and waiting to be dequeued by corresponding [Output Thread](#output-threads).
 * `renewed` - indicates that `Pigeon` has identified this message to be outside of configured processing time model (e.g. it was in statuses `new` or `waiting during startup of `Pigeon` - or corresponding originating `Input Message` is in also status `renewed`) - and therefore it should be handled by [Retry Mechanism](#retries) directly.
 Please see more details on `renewed` `Output Message` status in the [Main Thread](#main-thread) section and in the [Output Threads](#output-threads) section.
+* `waiting` - [Output Thread](#output-threads) has passed the `Output Message` to [Sender Thread](#sender-threads)
+* `sending` - [Sender Thread](#sender-threads) has started processing of this `Output Message`. This status includes remote network communication waiting over internet with external recipient system URL.
+* `delivered` - final successful status of `Output Message` - received remote server HTTP status code `200` (`HTTP OK`) or `201` (`CREATED`)
+* `failed_response` - final unsuccessful status of `Output Message` - received remote server HTTP status code other than `200` (`HTTP OK`) or `201` (`CREATED`) - e.g. `500` (`Internal Server Error`).
+* `error` - non-recoverable exception in [Sender Thread](#sender-threads) - such [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) exception.
+* `no_connection` - recoverable exception (`java.net.ConnectException`) - to be handled by [Retry Mechanism](#retries)
 
 ### HTTP Logs
 
