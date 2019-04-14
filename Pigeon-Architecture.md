@@ -119,10 +119,35 @@ It holds exhaustive data describing HTTP request and response, including bodies,
 
 ### Main Thread
 
+`Pigeon` main thread corresponds to `Spring Boot App` main.
+
+There is always 1 main thread.
+
+It performs the following actions once each time during startup of `Pigeon`:
+
+1) Set status of all [Input Messages](#input-messages) having status `new` to `renewed`.
+This allocates such messages enqueued during a downtime of corresponding [Input Threads](#input-threads) or whole `Pigeon App` to be processed within [Retry](#retries) mechanism.<br/>
+The reason is that during a `Pigeon` downtime there can be quite a large stack of queued messages accumulated - they should be processed separately from new messages enqueued after the end of `Pigeon` downtime.
+2) Set status of all [Output Messages](#output-messages) having status `new` or `waiting` to `renewed`.
+<br/>This is done due to same reasons as above.
+3) Read [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) configuration file
+4) Start [Input Threads](#input-threads) according to the configuration
+5) Start [Output Threads](#output-threads) according to the configuration
+
 ### Input Threads
 
-`Input Thread` scans this table (as per `pollPeriodMilliseconds` parameter of the [Input Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)):
-* messages in `new` and `NEW` [Input Message Statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy).
+Each `Input Thread` corresponds (1 to 1) to a specific [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object).
+
+`Input Thread` runs infinitely until the `Pigeon` process is terminated externally.
+
+Its main loop sequence performs the following steps:
+
+Each N milliseconds as per `pollPeriodMilliseconds` parameter of the [Input Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)):
+1) Find [Input Messages](#input-messages) in statuses `new` and `renewed` and belonging to same [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name using [findByInputQueueNameAndStatus](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#findbyinputqueuenameandstatus) API.
+2) For each found message apply [Duplicates prevention](#duplicates-prevention) check. Those messages failed the check are marked by end status `duplicate`.
+3) For each non-duplicate message apply the [Splitting](#splitting) process
+4) Dispatch `new` [Output Messages](#input-messages) to [Normal Output Thread](#normal-output-thread) directly `notifying` that thread.
+(See [Retry Output Threads]($retry-output-threads) section below on explanation how `renewed` [Output Messages](#input-messages) are dispatched (polled)).
 
 ### Output Threads
 
