@@ -42,6 +42,10 @@ Please see more details on `renewed` `Input Message` status in the [Main Thread]
 * `duplicate` - indicates that [Duplicates Prevention](#duplicates-prevention) check has failed for this message
 * `split` - final status of `Input Message` - processed by corresponding [Input Thread](#input-threads)
 
+#### Input Message Status Transition Graph
+
+![OutputMessageStatusTransitionGraph.png](https://i-t.io/Pigeon/documentation/images/OutputMessageStatusTransitionGraph.png)
+
 ### Output Messages
 
 `Output Message` entity  reflects [Input Messages](#input-messages) split into [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) to be prepared for sending.
@@ -71,6 +75,10 @@ Please see more details on `renewed` `Output Message` status in the [Main Thread
 * `failed_response` - final unsuccessful status of `Output Message` - received remote server HTTP status code other than `200` (`HTTP OK`) or `201` (`CREATED`) - e.g. `500` (`Internal Server Error`).
 * `error` - non-recoverable exception in [Sender Thread](#sender-threads) - such [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) exception.
 * `no_connection` - recoverable exception (`java.net.ConnectException`) - to be handled by [Retry Mechanism](#retries)
+
+#### Output Message Status Transition Graph
+
+![OutputMessageStatusTransitionGraph.png](https://i-t.io/Pigeon/documentation/images/OutputMessageStatusTransitionGraph.png)
 
 ### HTTP Logs
 
