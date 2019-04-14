@@ -36,8 +36,10 @@ The underlying DB table reflects the [Input Queue](https://github.com/INFINITE-T
 
 #### Input Message Statuses
 
-* `new` - Ready to be polled by corresponding [Input Thread](#input-threads)
+* `new` - initial enqueued status - ready to be polled by corresponding [Input Thread](#input-threads)
 * `split` - final status of `Input Message` - processed by corresponding [Input Thread](#input-threads)
+* `renewed` - indicates that `Pigeon` has identified this message to be outside of configured processing time model (e.g. it was in status `new` during startup of `Pigeon`) - and therefore it should be handled by [Retry Mechanism](#retries) directly.
+Please see more details on `renewed` `Input Message` status in the [Main Thread](#main-thread) section.
 
 ### Output Messages
 
@@ -57,13 +59,16 @@ The underlying DB table reflects the [Output Queues](https://github.com/INFINITE
 | url | URL as per configuration of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object). <br/>[Output Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) can override this value. |
 | attemptsCount | How many attempts (both successful and unsuccessful) has been done to send this message. |
 
-
-
 #### Output Message Statuses
+
+* `new` - Ready to be polled by corresponding [Input Thread](#input-threads)
+* `split` - final status of `Input Message` - processed by corresponding [Input Thread](#input-threads)
 
 ### HTTP Logs
 
 ## Threads
+
+### Main Thread
 
 ### Input Threads
 
