@@ -119,7 +119,9 @@ It holds exhaustive data describing HTTP request and response, including bodies,
 
 ### Main Thread
 
-`Pigeon` main thread corresponds to `Spring Boot App` main.
+`Pigeon` main thread corresponds to `Spring Boot App` main thread.
+
+Main purpose of `Main Thread` (despite its name) is limited to initialization and initial startup activities only, after which it finishes normally.
 
 There is always 1 main thread.
 
@@ -136,6 +138,8 @@ The reason is that during a `Pigeon` downtime there can be quite a large stack o
 
 ### Input Threads
 
+Main purpose of `Input Threads` is to perform the [Splitting](#splitting) process - dequeue the [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) and re-enqueue into [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object).
+
 Each `Input Thread` corresponds (1 to 1) to a specific [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object).
 
 `Input Thread` runs infinitely until the `Pigeon` process is terminated externally.
@@ -151,18 +155,49 @@ Each N milliseconds as per `pollPeriodMilliseconds` parameter of the [Input Queu
 
 ### Output Threads
 
+Main purpose of `Output Threads` is to dequeue the [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) and distribute messages for sending into the [Sender Thread](#sender-threads) Round Robin.
+
 Each [Input Thread](#input-thread) starts 1 [Normal Output Thread](#normal-output-thread) and optionally 1 [Retry Output Thread](#retry-output-threads) (if `maxRetryCount` parameter is `>0` in correponding [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)).
 
 Therefore each `Output Thread` corresponds (1 (or 2 in case when [retries](#retries) are enabled) to 1) to a specific [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) within an [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object).
 
-Regardless of whether [retries](#retries) are enabled or not, upon startup the `Output Thread` starts a [Round Robin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/c421028e74e82e2b15a17f0bbd61117e9071d6dc/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/RoundRobin.groovy) `N` number of [Sender Threads](#sender-threads), 
-where `N` corresponds to `normalThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
+Regardless of whether [retries](#retries) are enabled or not, upon startup the `Output Thread` starts a [Round Robin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/c421028e74e82e2b15a17f0bbd61117e9071d6dc/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/RoundRobin.groovy) `N` number of [Sender Threads](#sender-threads) - see below sections on how this number is determined. 
+
+`Output Thread` runs infinitely until `Pigeon` process is terminated externally, executing its main loop sequence as shown in the below sections.
+
+#### Common sending enqueue
+
+This process establishes the load balancing of the outbound sending traffic.
+
+In simple words, it prevents "DDOS" of external URL by maintaining only a limited number of simulteneous external connections at the same time.
+
+With an [Output Message] as an argument:
+1) Pick next [Sender Thread](#sender-threads) from the `Sender Thread Round Robin` specific to this `Output Thread`.
+2) Update the [Output Message](#output-messages) status to `waiting` and set its `setOutputThreadName` and `setLastSenderThreadName`.
+3) Enqueue the argument [Output Message] into the `Sending Queue` of [Sender Thread](#sender-threads)
+4) Notify the [Sender Thread](#sender-threads)
 
 #### Normal Output Threads
 
+Number of [Sender Threads](#sender-threads) corresponds to `normalThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
 
+Main loop sequence:
+
+1) When notified by its parent [Input Thread](#input-threads) - `Normal Output Thread` will start to dequeue the messages in its corresponding [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object)
+2) For each above dequeued message perform the [Common sending enqueue](#common-sending-enqueue) process.
 
 #### Retry Output Threads
+
+Rather than passively waiting for notification by [Input Thread](#input-threads), the `Retry Output Threads` actively scan for [Output Messages](#output-messages) in status `no_connection` to be [retried](#retries) for sending:
+Each N milliseconds as per `pollPeriodMillisecondsRetry` parameter of the [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)):
+1) First `Retry Output Thread` calculates `maxLastSendDate` based on `resendIntervalSeconds` parameter of [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json))
+This prevents resending same [Output Message](#output-messages) more frequently than a specified value.
+2) Find [Output Messages](#output-messages) with `lastSendTime` less than `maxLastSendDate` calculated above.
+<br/>Additionally `attemptsCount` should not exceed `maxRetryCount` parameter of [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)).
+<br/>Only statuses `no_connection` and `renewed` are considered for [retrying](#retries).
+2) For each above found message perform the [Common sending enqueue](#common-sending-enqueue) process.
+
+Number of [Sender Threads](#sender-threads) corresponds to `retryThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
 
 ### Sender Threads
 
