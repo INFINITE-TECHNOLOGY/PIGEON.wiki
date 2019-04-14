@@ -48,7 +48,7 @@ Please see more details on `renewed` `Input Message` status in the [Main Thread]
 
 ### Output Messages
 
-`Output Message` entity  reflects [Input Messages](#input-messages) split into [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) to be prepared for sending.
+`Output Message` entity  reflects [Input Messages](#input-messages) [split](#splitting) into multiple [Output Queues](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) to be prepared for sending.
 
 It holds [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object)-specific data, such as configured URL and attempts count.
 
@@ -63,6 +63,13 @@ The underlying DB table reflects the [Output Queues](https://github.com/INFINITE
 | outputQueueName | Target [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) name to where the message is being enqueued.<br/> This identifies the sending process and details to specific recipient. |
 | url | URL as per configuration of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object). <br/>[Output Plugins](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) can override this value. |
 | attemptsCount | How many attempts (both successful and unsuccessful) has been done to send this message. |
+| status | [Output Message Status](#output-message-statuses) |
+| outputThreadName | Name of the output thread (contains [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) name and indicates if it is a [Normal Output Thread](#normal-output-threads) or a [Retry Output Thread](#retry-output-threads). |
+| lastSenderThreadName | Indicates the name of [Sender Thread](#sender-threads) used for last attempt of sending of this `Output Message` - useful to find the corresponding log file. |
+| insertTime | Date/time when this `Output Message` has been inserted (by [Input Thread](#input-threads) - during [splitting](#splitting). |
+| lastSendTime | Date/time when last sending attempt has been performed. |
+| exceptionString | If the status is `error`, this field will contain the exception stacktrace. |
+| httpLogs | Array of [HTTP Logs](#http-logs) reflecting sending attempts. |
 
 #### Output Message Statuses
 
@@ -82,6 +89,32 @@ Please see more details on `renewed` `Output Message` status in the [Main Thread
 
 ### HTTP Logs
 
+`HTTP Log` entity reflects an attempt to send [Output Message](#output-messages) to external URL.
+
+Each individual HTTP request is reflected with a separate row (entity) in the `HTTP Logs` table.
+
+It holds exhaustive data describing HTTP request and response, including bodies, headers, etc.
+
+>❇ HTTP Logs are saved even if there `no_connection` status of [Outgoing Message](#outgoing-messages). Basically any network communication activity is reflected in this table.
+
+| Field | Description |
+|---------------|---------|
+| id | Auto-generated internal ID |
+| requestDate | Date/time when request was sent to external URL. |
+| requestHeaders
+| requestBody
+| method
+| url
+| requestStatus
+| requestExceptionString
+| responseDate
+| responseHeaders
+| responseBody
+| responseStatus
+| insertDate
+| outputMessage
+| senderThreadName
+
 ## Threads
 
 ### Main Thread
@@ -92,6 +125,10 @@ Please see more details on `renewed` `Output Message` status in the [Main Thread
 * messages in `new` and `NEW` [Input Message Statuses](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy).
 
 ### Output Threads
+
+#### Normal Output Threads
+
+#### Retry Output Threads
 
 ### Sender Threads
 
