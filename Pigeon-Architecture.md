@@ -44,7 +44,7 @@ Please see more details on `renewed` `Input Message` status in the [Main Thread]
 
 #### Input Message Status Transition Graph
 
-![OutputMessageStatusTransitionGraph.png](https://i-t.io/Pigeon/documentation/images/OutputMessageStatusTransitionGraph.png)
+![InputMessageStatusTransitionGraph.png](https://i-t.io/Pigeon/documentation/images/InputMessageStatusTransitionGraph.png)
 
 ### Output Messages
 
