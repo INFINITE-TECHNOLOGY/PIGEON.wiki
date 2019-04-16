@@ -180,12 +180,12 @@ With an [Output Message] as an argument:
 
 #### Normal Output Threads
 
-Number of [Sender Threads](#sender-threads) corresponds to `normalThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
-
 Main loop sequence:
 
 1) When notified by its parent [Input Thread](#input-threads) - `Normal Output Thread` will start to dequeue the messages in its corresponding [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object)
 2) For each above dequeued message perform the [Common sending enqueue](#common-sending-enqueue) process.
+
+>❗ For `Normal Output Threads` number of Sender Threads corresponds to normalThreadCount parameter of Output Queue configuration.
 
 #### Retry Output Threads
 
@@ -196,13 +196,38 @@ This prevents resending same [Output Message](#output-messages) more frequently 
 2) Find [Output Messages](#output-messages) with `lastSendTime` less than `maxLastSendDate` calculated above.
 <br/>Additionally `attemptsCount` should not exceed `maxRetryCount` parameter of [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)).
 <br/>Only statuses `no_connection` and `renewed` are considered for [retrying](#retries).
-2) For each above found message perform the [Common sending enqueue](#common-sending-enqueue) process.
+3) For each above found message perform the [Common sending enqueue](#common-sending-enqueue) process.
 
-Number of [Sender Threads](#sender-threads) corresponds to `retryThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
+>❗ For `Retry Output Threads` the number of [Sender Threads](#sender-threads) corresponds to `retryThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
 
 ### Sender Threads
 
+Main purpose of `Sender Thread` is the dispatching of the final message to [Sender Class](#sender-classes) in parallel fashion - to be delivered to external URL.
+
+Sender Class name is defined in `senderClassName` parameter of the [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json))
+
+Each `Sender Thread` belongs to the `Sender Threads Round Robin` of a specific [Output Thread](#output-threads).
+
+Therefore number of established remote connections per [Output Queue](#output-queue) equals to size of `Sender Threads Round Robin` within [Output Thread](#output-threads) corresponding to this [Output Queue](#output-queue):
+* `normalThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration.
+* `retryThreadCount` parameter of [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) configuration
+
+`Sender Thread` does not alter the outgoing HTTP message (except adding the `Authorization` and some other header).
+
+Each `Sender Thread` has its own internal in-memory [Output Message](#output-messages) queue - it is supplied by [Output Thread](#output-threads) (in a Round Robin manner) and is consumed by the `Sender Thread` itself.
+
+Main loop sequence:
+
+1) When notified by its parent [Output Thread](#output-threads) - `Sender Thread` will start to dequeue the messages in its corresponding internal queue
+2) For each above dequeued message perform the [Common sending enqueue](#common-sending-enqueue) process.
+
 #### Sender Classes
+
+`Sender Classes` handle HTTP network connectivity and infrastructure mechanics such as Authentication and Authorization claiming.
+
+It is possible to use custom `Sender Classes` by extending `io.infinite.pigeon.http.SenderAbstract` class and placing the JAR in the `libs` directory.
+
+
 
 ## Concepts
 
