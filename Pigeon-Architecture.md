@@ -254,6 +254,7 @@ Supports `http` schema with standard JVM validations.
 Supports `http` schema without server certificate validation (supports self-signed server certificates and certificates with domain name mismatch).
 
 >❗ Use this class only for testing purposes. **DO NOT USE ON PRODUCTION**.
+
 >❇ Only `https` URLs are supported by this `Sender Class`.
 
 ##### io.infinite.pigeon.http.SenderAWS
