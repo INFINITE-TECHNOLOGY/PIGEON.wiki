@@ -155,3 +155,4 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Allowed HTTP Methods | GET |
 | Response Content-types | JSON, YAML|
 | inputMessageId| `Input Message` Internal Unique ID (generated and provided by `Pigeon`) |
+| format | `YAML` or `JSON` |
