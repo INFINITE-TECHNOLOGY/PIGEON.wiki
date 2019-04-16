@@ -34,7 +34,7 @@ For general information about `Pigeon` application please refer to [Pigeon main 
 
 However it does not define neither incoming nor outgoing message formats.
 
-This is left to the end-users - to implement their own propitiatory formats using a simple `Pigeon Plugin SDK` (Java/Groovy-based).
+This is left to the end-users - to implement their own proprietary formats using a simple `Pigeon Plugin SDK` (Java/Groovy-based).
 
 Furthermore - `Pigeon` behavior as a Web Application can also be extended using Plugins.
 
