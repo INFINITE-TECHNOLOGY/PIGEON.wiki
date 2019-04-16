@@ -15,6 +15,7 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
   * [httpLogs](#httplogs)
     + [findByExternalIdAndSourceName](#findbyexternalidandsourcename-1)
   * [readableHttpLogs](#readablehttplogs)
+    + [findByInputMessageId](#findbyinputmessageid)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
