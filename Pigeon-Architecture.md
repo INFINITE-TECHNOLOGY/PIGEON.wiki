@@ -231,11 +231,25 @@ Main loop sequence:
 
 It is possible to use custom `Sender Classes` by extending `io.infinite.pigeon.http.SenderAbstract` class and placing the JAR in the `libs` directory.
 
+All `Sender Classes` have access to `httpProperties` parameter of corresponding [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)), allowing externalized configuration.
+
 ##### SenderDefault
 
 `SenderDefault` child classes use `java.net` and `javax.net` HTTP implementation.
 
-They use common settings and differ only in TLS handling.
+They use common supported configuration settings and differ only in TLS handling.
+
+Supported `httpProperties` configuration (via [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)):
+
+|Parameter|Comment|
+|-|-|
+|proxyHost|Proxy Host (if empty - no proxy is used)|
+|proxyPort|Proxy Port|
+|connectTimeout|Connection timeout in milliseconds, default 15000|
+|readTimeout|Read timeout in milliseconds, default 15000|
+|basicAuthEnabled|true or false - to control if `Authorization` header with basic authentication is sent|
+|username|Basic auth username; required when `basicAuthEnabled`=`true`.|
+|password|Basic auth password; required when `basicAuthEnabled`=`true`.|
 
 ###### io.infinite.pigeon.http.SenderDefaultHttp
 
@@ -259,6 +273,23 @@ Supports `http` schema without server certificate validation (supports self-sign
 
 ##### io.infinite.pigeon.http.SenderAWS
 
+This class uses `AWS Java SDK`.
+
+It is mainly intended to connect to AWS, but can be used as a normal AWS protocol as well.
+
+>❇ `AWS v4 Signature` authentication is enforced in this class.
+
+Supported `httpProperties` configuration (via [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json)):
+
+|Parameter|Comment|
+|-|-|
+|proxyHost|Proxy Host (if empty - no proxy is used)|
+|proxyPort|Proxy Port|
+|awsAccessKey|External AWS service `access key` as shared by the external application maintainers.|
+|awsSecretKey|External AWS service `secret key` as shared by the external application maintainers.|
+|awsServiceName|External AWS `service name` as shared by the external application maintainers. E.g. `execute-api`.|
+|awsResourceName|External AWS service `resource path` as shared by the external application maintainers. E.g. `notification`.|
+|awsRegion|External AWS service `region` as shared by the external application maintainers. E.g. `ap-southeast-1`.|
 
 ## Concepts
 
