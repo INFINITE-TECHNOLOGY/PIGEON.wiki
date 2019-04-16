@@ -28,7 +28,8 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Purpose | Inserts (saves) a new [Input Message](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#input-messages) entity - enqueues an original message for splitting and subsequent distribution to external URLs |
 | URL Example | http://localhost:8089/pigeon/enqueue?sourceName=postman&inputQueueName=SELF_TEST_ECHO&externalId=11&anyBusinessField=ABCD |
 | Allowed HTTP Methods | POST, GET |
-| Allowed Content-types | JSON, YAML |
+| Request Content-types | Any |
+| Response Content-types | JSON, YAML |
 | Request Body format | Free-form text format (XML, JSON, YAML, text or any other) - to be interpreted/parsed (if needed) by the [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) and served as source of data to construct outgoing HTTP Message within the plugin.|
 | sourceName | External system identifier, e.g. "QA Gateway". <br/>Used for duplicates check - `externalId` must be unique within same `sourceName`. |
 | inputQueueName | Target [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name to where the message is being enqueued. |
