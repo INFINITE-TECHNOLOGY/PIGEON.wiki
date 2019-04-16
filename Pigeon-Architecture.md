@@ -29,6 +29,7 @@ The underlying DB table reflects the [Input Queue](https://github.com/INFINITE-T
 | externalId | External ID explicitly provided by external system during [enqueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue). |
 | sourceName | External system identifier, e.g. "QA Gateway". |
 | payload | Free-form text format (XML, JSON, YAML, text or any other) - to be interpreted/parsed (if needed) by the [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) and served as source of data to construct outgoing HTTP Message within the plugin. |
+| queryParams | Query string URL parameters as passed with associated [Enqueue API call](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) used to enqueue this `input message`; Serialized as JSON Map. |
 | inputQueueName | Target [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) name to where the message is being enqueued.<br/> This identifies the distribution group of the message. |
 | status | [Input Message Status](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/master/pigeon-lib/src/main/groovy/io/infinite/pigeon/other/MessageStatuses.groovy):<br/>`new`<br/>`split`|
 | insertTime | Auto-generated date when message has been [enqueued](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) |
