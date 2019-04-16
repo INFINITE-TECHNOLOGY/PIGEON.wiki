@@ -202,7 +202,9 @@ This prevents resending same [Output Message](#output-messages) more frequently 
 
 ### Sender Threads
 
-Main purpose of `Sender Thread` is the dispatching of the final message to [Sender Class](#sender-classes) in parallel fashion - to be delivered to external URL.
+Main purpose of `Sender Thread` is the dispatching of the [Output Message](#output-messages) to [Sender Class](#sender-classes) in parallel fashion - to be delivered to external URL in appropriate format.
+
+> ❇ Outgoing Message format conversion ([Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins) application) happens in `Sender Threads`.
 
 Sender Class name is defined in `senderClassName` parameter of the [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object) in [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json))
 
@@ -219,7 +221,9 @@ Each `Sender Thread` has its own internal in-memory [Output Message](#output-mes
 Main loop sequence:
 
 1) When notified by its parent [Output Thread](#output-threads) - `Sender Thread` will start to dequeue the messages in its corresponding internal queue
-2) For each above dequeued message perform the [Common sending enqueue](#common-sending-enqueue) process.
+2) Apply [Output Plugin](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Plugins#output-plugins)
+3) For each above dequeued message pass it to the [Sender Class](#sender-classes) for sending.
+4) Save [HTTP Logs](#http-logs)
 
 #### Sender Classes
 
@@ -227,6 +231,32 @@ Main loop sequence:
 
 It is possible to use custom `Sender Classes` by extending `io.infinite.pigeon.http.SenderAbstract` class and placing the JAR in the `libs` directory.
 
+##### SenderDefault
+
+`SenderDefault` child classes use `java.net` and `javax.net` HTTP implementation.
+
+They use common settings and differ only in TLS handling.
+
+###### io.infinite.pigeon.http.SenderDefaultHttp
+
+Supports `http` schema.
+
+>❗ Only `http` URLs are supported by this `Sender Class`.
+
+###### io.infinite.pigeon.http.SenderDefaultHttps
+
+Supports `http` schema with standard JVM validations.
+
+>❇  Only `https` URLs are supported by this `Sender Class`.
+
+###### io.infinite.pigeon.http.SenderDefaultHttpsUnsecure
+
+Supports `http` schema without server certificate validation (supports self-signed server certificates and certificates with domain name mismatch).
+
+>❗ Use this class only for testing purposes. **DO NOT USE ON PRODUCTION**.
+>❇ Only `https` URLs are supported by this `Sender Class`.
+
+##### io.infinite.pigeon.http.SenderAWS
 
 
 ## Concepts
