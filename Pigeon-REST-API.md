@@ -140,7 +140,17 @@ This page describes only pre-defined standard `Pigeon REST API` resources.
 | Purpose | Displays human-readable (unescaped) [HTTP Logs](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#http-logs). |
 | URL Example | http://localhost:8089/pigeon/readableHttpLogs?format=yaml&sourceName=SELF_TEST_PLUGIN&externalId=1553093916225 |
 | Allowed HTTP Methods | GET |
-| Allowed Content-types | JSON, YAML |
+| Response Content-types | JSON, YAML |
 | externalId | `externalId` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 | sourceName | `sourceName` as provided by external system during [enqueue](#enqueue) of `Input Message`. |
 | format | `YAML` or `JSON` |
+
+### findByInputMessageId
+
+| Key | Value |
+|---------------|---------|
+| Purpose | Useful to find logs for a one specific Input Message. |
+| URL examples |http://localhost:8089/pigeon/readableHttpLogs/search/findByinputMessageId?inputMessageId=123&format=yaml|
+| Allowed HTTP Methods | GET |
+| Response Content-types | JSON, YAML|
+| inputMessageId| `Input Message` Internal Unique ID (generated and provided by `Pigeon`) |
