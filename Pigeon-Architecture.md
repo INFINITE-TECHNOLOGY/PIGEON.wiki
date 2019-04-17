@@ -329,6 +329,16 @@ Supported `httpProperties` configuration (via [Output Queue Configuration](https
 
 ### Bulk Upload
 
+Bulk Upload can be achieved by importing data directly into the [Input Messages](#input-messages) DB table, e.g. from `MS Excel`.
+
+[Input Threads](#input-threads) do not differentiate between [Input Messages](#input-messages) enqueued using [Enqueue REST API](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) and inserted into the table in a different way.
+
+Please refer to your DB documentation on how to import data into the table (`Input Messages` are stored in `messages` table - you need to use it).
+
+Same fields are important for inserted rows as during [Enqueue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) request.
+
+Please refer to [InputMessage.groovy](https://github.com/INFINITE-TECHNOLOGY/PIGEON/blob/990472030a4cdaca34904e79ff6393162baecaa9/pigeon-lib/src/main/groovy/io/infinite/pigeon/springdatarest/entities/InputMessage.groovy) source code for mapping of the fields into DB column names.
+
 ### Retries
 
 ### Duplicates prevention
