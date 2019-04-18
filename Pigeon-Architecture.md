@@ -353,6 +353,7 @@ Please refer to [InputMessage.groovy](https://github.com/INFINITE-TECHNOLOGY/PIG
 * `Pigeon` does not support remote system making call to `Pigeon` back with receipt acknowledgement
 * `Pigeon` does not make status inquiries for questionable delivery cases - all such cases are marked as `error`.
 * If there is a `proxy` on the network route to the remote host - `Pigeon` may consider the connection established when in fact it is only established with a `proxy` server. In this situation `retries` will not be performed, even if the actual server is down.
+* At the moment HTTP Response Code `503 - Service Unavailable` with `retry-after` response header is not supported by `Pigeon Retry` mechanism. However this support may be added in future.
 
 `Retry` mechanism is controlled by the below parameters in the [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object):
 * `retryThreadCount`
@@ -362,5 +363,17 @@ Please refer to [InputMessage.groovy](https://github.com/INFINITE-TECHNOLOGY/PIG
 Please refer to [Pigeon.json documentation](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) for details on these parameters.
 
 ### Duplicates prevention
+
+`Pigeon` prevents distribution of [Input Messages](#input-messages) [enqueued](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) with duplicate `externalId`.
+
+The `externalId` should be unique for [Input Messages](#input-messages) [enqueued](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) from the same `sourceName` and within same `inputQueueName`.
+
+The check is controlled by `disableDuplicateChecks` property in [application.properties](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki#applicationproperties) (only for [Enqueue Rest API](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-REST-API#enqueue) - when this property is enabled the `externalId` becomes optional parameter for `enqueue` Rest API calls - and therefore the `duplication` check is not performed for such messages.
+
+>❇ When `Pigeon` [Input Thread](#input-threads) ("splitter") finds that a newly enqueued [Input Message](#input-messages) `externalId` already exists for same `sourceName` and `inputQueueName` - it marks its status as `duplicate` and does not propagate (split) it to [Outgoing Messages](#outgoing-messages).
+
+>❗ `Pigeon` does not perform duplicate check for:
+* [Outgoing Messages](#outgoing-messages) - outgoing messages are considered already "clean".
+* [Bulk Uploaded](#bulk-upload) [Input Messages](#input-messages)
 
 ### Splitting
