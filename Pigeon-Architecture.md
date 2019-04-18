@@ -341,6 +341,24 @@ Please refer to [InputMessage.groovy](https://github.com/INFINITE-TECHNOLOGY/PIG
 
 ### Retries
 
+`Pigeon` uses a simplified `Retry` concept:
+* Retry is performed when connection to remote host could not be established (`connectTimeout` parameter of [SenderDefault](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#senderdefault) is undefined).
+* Retry is performed when establishing a connection to remote host has timed out (`connectTimeout` parameter of [SenderDefault](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#senderdefault) is defined and passed unsuccessfully).
+
+>❗ Retry is **not** performed when:
+* [SenderAWS](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#ioinfinitepigeonhttpsenderaws) is used (`Pigeon` implementation doesn't support AWS retries at the moment - it may be added in future)
+* Socket write and read timeouts (when connection has already been established) - as there is no abstract acknowledgement/correlation ID protocol-agnostic mechanism possible.
+* `Pigeon` does not support remote system making call to `Pigeon` back with receipt acknowledgement
+* `Pigeon` does not make status inquiries for questionable delivery cases - all such cases are marked as `error`.
+* If there is a `proxy` on the network route to the remote host - `Pigeon` may consider the connection established when in fact it is only established with a `proxy` server. In this situation `retries` will not be performed, even if the actual server is down.
+
+`Retry` mechanism is controlled by the below parameters in the [Output Queue Configuration](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object):
+* `retryThreadCount`
+* `maxRetryCount`
+* `resendIntervalSeconds`
+
+Please refer to [Pigeon.json documentation](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json) for details on these parameters.
+
 ### Duplicates prevention
 
 ### Splitting
