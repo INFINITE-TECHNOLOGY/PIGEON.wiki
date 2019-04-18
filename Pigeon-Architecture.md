@@ -345,6 +345,8 @@ Please refer to [InputMessage.groovy](https://github.com/INFINITE-TECHNOLOGY/PIG
 * Retry is performed when connection to remote host could not be established (`connectTimeout` parameter of [SenderDefault](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#senderdefault) is undefined).
 * Retry is performed when establishing a connection to remote host has timed out (`connectTimeout` parameter of [SenderDefault](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#senderdefault) is defined and passed unsuccessfully).
 
+>❇ In simple words, `retry` is performed **only** when there is a guarantee that remote server did not receive the message or its portions. This is done to prevent duplicate transmission of the same message when it is unknown if the message has reached remote host.
+
 >❗ Retry is **not** performed when:
 * [SenderAWS](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon-Architecture#ioinfinitepigeonhttpsenderaws) is used (`Pigeon` implementation doesn't support AWS retries at the moment - it may be added in future)
 * Socket write and read timeouts (when connection has already been established) - as there is no abstract acknowledgement/correlation ID protocol-agnostic mechanism possible.
