@@ -377,3 +377,13 @@ The check is controlled by `disableDuplicateChecks` property in [application.pro
 * [Bulk Uploaded](#bulk-upload) [Input Messages](#input-messages)
 
 ### Splitting
+
+`Splitting` is performed by [Input Threads](#input-threads) (which are also called "splitter threads").
+
+Each individual [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) has a one dedicated [Input Thread](#input-threads) that scans for new [Input Messages](#input-messages).
+
+Each new [Input Message](#input-messages) is then taken as a basis to produce one or more [Output Messages](#output-messages).
+
+[Input Thread](#input-threads) produces a single [Ouput Message](#output-messages) per [Output Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#outputqueue-object), linked to corresponding [Input Queue](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki/Pigeon.json#inputqueue-object) of the [Input Thread](#input-thread).
+
+`Splitting` happens only after [Duplicates prevention](#duplicates-prevention) check is successful on the [Input Message](#input-message).
