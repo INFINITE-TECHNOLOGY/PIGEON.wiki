@@ -1,6 +1,6 @@
 # Infinite Technology ∞ Pigeon 🕊
 
-> Post **`pigeons`** have been (and sometimes still are) extensively used for quick delivery of paper-based messages (such as text, drawings, maps) - thus the project name: **`Pigeon`**.
+> **`Pigeons`** have been (and sometimes still are) serving in Post for delivering Mail and other paper-based messages (such as text, drawings, maps) - thus the project name: **`Pigeon`**.
 
 ## Contents
 
