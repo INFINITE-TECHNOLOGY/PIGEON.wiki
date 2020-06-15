@@ -68,6 +68,7 @@ Each `InputQueue` defined under the `Configuration` spawns [Input Thread](https:
 | pollPeriodMilliseconds | Number | 500           | This will define the period of polling  data from `messages` table (`InputMessage` entity) by the Input Thread.                                    |
 | outputQueues           | Array  | n/a           | Array of `OutputQueue` objects - the corresponding Input Thread will  spawn as many Output Threads as defined in this array. Please refer to `OutputQueue` section for details. |
 | enabled | Boolean | true | If disabled, this configuration item is skipped completely. |
+| enableScanDB| Boolean | true | Enabled by default for backward compatibility. Can be disabled on HA/cloud deployments - in this case only Enqueue REST API is used and direct DB inserts are not scanned by Input Thread.`v1.1.0+`. |
 
 ```json
 {
