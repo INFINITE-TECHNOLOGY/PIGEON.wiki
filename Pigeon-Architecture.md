@@ -39,7 +39,7 @@ Please refer to [Pigeon.json](https://github.com/INFINITE-TECHNOLOGY/PIGEON/wiki
 
 ## Infrastructure Architecture Diagram
 
-![GeneralArchitecture.png](https://i-t.io/Pigeon/documentation/images/GeneralArchitecture.png)
+<img src="https://lucid.app/publicSegments/view/734de62f-4720-404c-b5ba-65d416026168/image.png" width="75%" height="75%">
 
 ## Pigeon Architecture Diagram
 
